@@ -1,0 +1,33 @@
+{
+  "method": "Fresh complete B-SLIM MCMC fits with explicit half-Cauchy scale in the C++ update",
+  "datasets": 350,
+  "patients_per_dataset": 400,
+  "fits": 1750,
+  "scales": [
+    0.5,
+    1.0,
+    2.0,
+    4.0,
+    8.0
+  ],
+  "all_coefficient_and_cate_diagnostics_pass": true,
+  "max_rhat": 1.0099570447705013,
+  "min_bulk_ess": 485.1819856979686,
+  "min_tail_ess": 406.23181405470746,
+  "nuisance_max_rhat": 1.0398722089142918,
+  "nuisance_min_bulk_ess": 119.68093556832073,
+  "nuisance_min_tail_ess": 87.46279168228513,
+  "all_nuisance_diagnostics_pass": false,
+  "nuisance_rhat_flag_count": 895,
+  "retained_per_chain_counts": {
+    "1000": 1618,
+    "2000": 128,
+    "4000": 4,
+    "8000": 0,
+    "16000": 0
+  },
+  "baseline_draw_matches": 333,
+  "maximum_baseline_draw_error": 5.18030063290098e-13,
+  "baseline_chain_prefix_checks": 350,
+  "maximum_baseline_prefix_error": 5.18030063290098e-13
+}

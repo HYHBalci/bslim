@@ -1,0 +1,4 @@
+local-output/
+data/
+runs/
+__pycache__/

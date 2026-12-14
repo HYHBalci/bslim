@@ -1,0 +1,94 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,booktabs,tabularx,array,amsmath,xcolor,fancyhdr}
+\usepackage[top=22mm,bottom=21mm,left=22mm,right=22mm,headheight=14pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{16465A}
+\pagestyle{fancy}\fancyhf{}\lhead{\small Native B-SLIM development pilot}\rhead{\small Intervals after selection}\cfoot{\small\thepage}
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}
+\newcommand{\head}[1]{{\Large\bfseries\color{ink}#1}\par}
+\newcommand{\sub}[1]{\par\addvspace{4pt}{\large\bfseries\color{ink}#1}\par}
+\begin{document}
+\head{How reliable are the intervals we would report?}
+\textbf{Native pilot results.} We simulated 50 randomized trials in each of six primary settings (300 trials), plus 50 exact-zero controls. Each trial had 400 participants. Original B-SLIM nominated the 20 highest posterior-mean profiles once. Every method reported intervals for exactly those profiles. The false coverage-statement rate (FCR) estimates the fraction of reported intervals missing the true profile CATE. Width is in synthetic outcome units. Both quantities are averaged across trials.
+
+\textbf{Scope correction.} This pilot tests restricted mixture fits with direct evidence optimization. Mark's email proposes an iterative posterior-update, sampling and maximum-likelihood procedure estimating mixture locations, spreads and proportions. That full procedure remains to be evaluated.
+\sub{Selected FCR (percent; nominal credible intervals 95\%)}
+\begin{center}\small\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+Truth & B-SLIM & Band & Fixed & Weight & Both & Signed & Capped\\\midrule
+Smooth 0.6 & 6.4 & 3.7 & 4.4 & 4.7 & 9.4 & 6.3 & 4.7\\
+Smooth 1.0 & 0.4 & 0.0 & 1.1 & 1.1 & 1.6 & 0.5 & 1.1\\
+Weak 0.05 & 2.2 & 0.7 & 0.4 & 0.2 & 0.7 & 0.0 & 0.2\\
+Weak 0.22 & 6.6 & 1.1 & 0.7 & 16.6 & 15.7 & 17.3 & 1.6\\
+Rare benefit & 3.7 & 0.0 & 14.6 & 57.2 & 63.0 & 41.1 & 20.5\\
+Rare harm & 11.5 & 3.8 & 10.3 & 10.3 & 12.2 & 11.6 & 10.3\\
+Exact zero & 3.9 & 0.9 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0\\
+\bottomrule\end{tabular}\end{center}\sub{Mean width on the same selected profiles}
+\begin{center}\small\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+Truth & B-SLIM & Band & Fixed & Weight & Both & Signed & Capped\\\midrule
+Smooth 0.6 & 0.966 & 1.205 & 0.964 & 0.936 & 0.892 & 0.921 & 0.936\\
+Smooth 1.0 & 0.963 & 1.202 & 0.945 & 0.927 & 0.928 & 0.902 & 0.927\\
+Weak 0.05 & 0.912 & 1.174 & 0.611 & 0.356 & 0.364 & 0.354 & 0.455\\
+Weak 0.22 & 1.029 & 1.328 & 0.852 & 0.484 & 0.519 & 0.501 & 0.700\\
+Rare benefit & 2.065 & 2.576 & 1.962 & 1.183 & 1.177 & 1.429 & 2.006\\
+Rare harm & 0.974 & 1.218 & 0.945 & 0.931 & 0.933 & 0.906 & 0.931\\
+Exact zero & 0.919 & 1.186 & 0.590 & 0.344 & 0.358 & 0.344 & 0.444\\
+\bottomrule\end{tabular}\end{center}
+\textbf{Column guide.} B-SLIM uses its original equal-tailed intervals. Band is the historical two-sided 95\%-assurance, 90\%-content band computed on the entire finite panel. Fixed uses $p=.5$ and broad SD $s=1$. Weight estimates only $p$. Both estimates $p$ and $s$. Signed estimates three proportions. Capped estimates $p$ at fixed $s=1$ subject to $p\le .8$. The band has its own whole-panel posterior interpretation. Its selected-profile FCR and width are measured here under the same reporting rule as every other method.
+
+\textbf{How to read the rows.} In the two smooth settings, treatment effect is $b+.45x_1+.35x_2$ with $b=.6$ or $1.0$. Weak and exact-zero truths are constant. The rare marker occurs in 5\% of patients. Rare benefit has effect $1.8C$; rare harm has $1+.45x_1+.35x_2-2C$. We estimate count FCR among 20 distinct nominated profiles. The accompanying CSV also reports population-weighted results.
+
+\textbf{Interpretation.} Every tested replacement prior raised the miss rate for rare beneficiaries. The existing tolerance band had fewer misses and wider intervals in every setting. These findings describe the coded variants. Ordinary B-SLIM itself exceeded 5\% selected FCR in several settings.
+
+\newpage\head{What changes when the prior is learned?}
+\sub{Paired change in FCR versus ordinary B-SLIM}
+Values below are percentage points, with pointwise 95\% Monte Carlo intervals from 10,000 paired whole-trial bootstrap resamples. Negative changes mean fewer missed effects. These intervals quantify simulation uncertainty in the difference. Fifty trials per truth are development evidence.
+\begin{center}\small\begin{tabular}{@{}lrrr@{}}\toprule
+Truth & Band & Learn both & Signed\\\midrule
+Smooth 0.6 & -2.7 [-5.8, -0.4] & +3.0 [-1.6, +7.6] & -0.1 [-0.7, +0.5]\\
+Smooth 1.0 & -0.4 [-1.1, +0.0] & +1.2 [+0.2, +2.6] & +0.1 [+0.0, +0.3]\\
+Weak 0.05 & -1.5 [-4.1, +0.0] & -1.5 [-4.1, +0.0] & -2.2 [-5.5, +0.0]\\
+Weak 0.22 & -5.5 [-11.5, -1.0] & +9.1 [-1.6, +20.1] & +10.7 [+0.8, +21.1]\\
+Rare benefit & -3.7 [-9.3, +0.0] & +59.3 [+45.3, +73.1] & +37.4 [+23.4, +51.9]\\
+Rare harm & -7.7 [-12.5, -3.6] & +0.7 [-3.9, +5.1] & +0.1 [-2.1, +2.3]\\
+Exact zero & -3.0 [-6.2, -0.5] & -3.9 [-8.0, -0.7] & -3.9 [-8.0, -0.7]\\
+\bottomrule\end{tabular}\end{center}
+\sub{Rare beneficiaries and harmful profiles}
+For the rare-benefit setting, the denominator below counts all nominated reports with true effect above 1.2. In the reversal, a newly missed harmful effect is one whose original B-SLIM interval covered and whose revised interval missed. Each trial counts once for the event of at least one such miss.
+\begin{center}\small\begin{tabular}{@{}lrrr@{}}\toprule
+Method & Misses / benefit reports & Miss rate (\%) & Trials with a new harm miss\\\midrule
+Ordinary B-SLIM & 37 / 1000 & 3.7 & 0 / 50\\
+Existing tolerance band & 0 / 1000 & 0.0 & 0 / 50\\
+Fixed mixture & 146 / 1000 & 14.6 & 0 / 50\\
+Learn weight only & 572 / 1000 & 57.2 & 0 / 50\\
+Learn weight and slab SD & 630 / 1000 & 63.0 & 0 / 50\\
+Signed mixture & 411 / 1000 & 41.1 & 0 / 50\\
+Weight capped at 0.80 & 205 / 1000 & 20.5 & 0 / 50\\
+\bottomrule\end{tabular}\end{center}
+Across reversal trials, 0 nominated reports had true CATE below zero. A zero denominator leaves conditional harmful-profile coverage unassessed. Zero events in 50 trials still give a one-sided 95\% exact upper limit of 5.82\% for a trial-level event.
+\sub{What the learned weights mean}
+In each simulated trial we fit one shared fraction $p$ on the narrow $N(0,.1^2)$ component. The broad $N(0,s^2)$ component receives $1-p$. For each profile $i$, integrate the same profile likelihood under each component to obtain its evidence, $a_i$ (narrow) and $b_i$ (broad). Choose the mixture that gives the largest
+\[
+  \sum_i w_i\log\{p\,a_i+(1-p)b_i\}.
+\]
+Here $w_i$ is the profile's prespecified population share. It tells us how much that profile counts when fitting the shared prior. The $w_i$ are fixed. The fitted $p$ determines the starting odds for every profile. Dependence through the same trial makes this a composite criterion. The signed version estimates three fractions for component means $(-1,0,1)$ and SDs $(.75,.1,.75)$.
+
+In the first rare-benefit trial, the learned narrow-component prior weight was 94.6\%. For its top-ranked profile, the evidence favored the broad component 179 to 1. Its posterior narrow-component probability was 8.9\%. Its true CATE was 1.8. These probabilities refer to a near-zero component with nonzero spread.
+In 25 of the 50 rare-benefit trials the fitted $p$ reached 1. The broad component then received zero weight, and 500 of the 500 selected intervals in those trials missed the true effect.
+
+\newpage\head{Implementation, checks and limits}
+\sub{One fitted treatment surface per trial}
+The pinned native package 0.1.1.9005 (commit \texttt{5ea43ee}) fitted the randomized continuous outcome. Treatment was $A-.5$; ten trees modeled prognosis. All arms used the same main-effects design, outcomes and original posterior. Four separately seeded chains used 500 warm-up iterations and initially 1,000 retained draws each. Chain lengths doubled up to 8,000 if needed. We required split rank-normalized and folded $\widehat R<1.01$ and bulk and tail ESS above 400 for each coefficient and every target contrast. We used 100 equal grid profiles, crossed with both marker states for the rare settings. Empirical Bayes used the .95/.05 population shares in those settings; the primary count-based FCR gave each of the 20 reports one vote.
+
+Across primary and control trials, 350/350 passed the shared fit diagnostics. Retained draws per chain: 1,000 draws in 332 trials, 2,000 draws in 18 trials. Primary summaries use valid shared fits; the CSV supplies worst-case FCR bounds for any shared diagnostic failures.
+
+\sub{How the marginal prior was replaced}
+We evaluated each original CATE's marginal prior from its induced Gaussian scale mixture (unregularized $N(0,10^2)$ intercept, residual-scale-adjusted half-Cauchy main slopes). Conditional on the native forest, local scales and residual variance, the treatment coefficients are jointly Gaussian. Averaging that conditional contrast density preserves the original marginal and integrates substantially more of the tails than simply counting rare draws. We multiply the original marginal posterior by the revised-to-original prior density ratio and integrate the updated CDF to obtain its 2.5th and 97.5th percentiles. Fixed shapes or common mixture hyperparameters are fitted once per panel; the original beta draws alone determine nomination. The free slab SD was optimized over $[.25,4]$ with a log grid and local refinement. The exact point mass at zero belongs to the later sensitivity study.
+
+The first quadrature audit found discrepancies of .062 and .013 units for two endpoints in the rare-benefit setting. We recomputed that entire setting with a finer evidence grid and unbinned conditional densities on every selected profile. The same subjects, draws, reporting sets, prior families and objective were used.
+
+A separate presimulation checked low-, medium- and high-uncertainty profiles. In a second audit we checked 252 method/profile intervals, using nomination ranks 1, 10 and 20 in replicates 1, 25 and 50 of every setting. The finer, direct conditional-density integration used an independent prior bank. Median and maximum absolute endpoint discrepancies were 0.0003 and 0.0013 units (0 above .01). With the fitted prior fixed, comparing two independent pairs of chains gave a median maximum-endpoint gap of 0.004 units and a 95th percentile of 0.070. Numerical integration accuracy and finite-chain precision are separate quantities.
+
+\sub{Scope of the inference}
+Results describe a finite grid of conditional \emph{average} treatment effects in these synthetic trials. The prior is learned in each trial and the true effects are used only for scoring. The same prior component can help near-zero profiles and hurt rare genuine beneficiaries. Assess the rare-stratum denominator, rescues and new misses before treating a shorter interval as an improvement. The development study does not establish uniform FCR control or clinical-trial performance. The source bundle includes the per-trial comparisons and the intervals on every nominated profile.
+\end{document}

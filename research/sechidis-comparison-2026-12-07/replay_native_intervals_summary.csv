@@ -1,0 +1,3 @@
+"scenario","trials","selected_total","bslim_misses","tolerance_misses","bslim_fcr","tolerance_fcr","delta_fcr","paired_mcse_delta_fcr","bslim_width","tolerance_width","delta_width","paired_mcse_delta_width","min_panel_assurance","max_panel_assurance"
+"aligned",16,64,8,1,0.125,0.015625,-0.109375,0.0454649017558233,0.48877578243994,0.633038771885103,0.144262989445163,0.00397065375632909,0.95,0.96125
+"displaced",16,64,60,58,0.9375,0.90625,-0.03125,0.0213478140957492,0.517285583979923,0.671925976978568,0.154640392998645,0.00322800900495326,0.95,0.95875

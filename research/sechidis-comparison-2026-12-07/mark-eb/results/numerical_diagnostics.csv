@@ -1,0 +1,15 @@
+scenario,method,scored,converged,maximum_iterations,starts_with_inner_limits,median_iterations,negligible_component,active_scale_floor,active_signed_mean_at_bound,zero_weight_below_005,point_intervals,large_start_difference,numerical_failures
+aligned06,continuous,50,49,1,0,25.5,46,0,0,16,0,2,0
+aligned06,exact_zero,50,50,0,0,24.5,40,0,8,15,0,4,0
+aligned10,continuous,50,50,0,0,10.0,50,1,0,45,0,0,0
+aligned10,exact_zero,50,50,0,0,12.0,49,1,1,45,0,0,0
+weak005,continuous,50,50,0,0,46.0,47,48,3,42,0,0,0
+weak005,exact_zero,50,48,2,0,67.5,44,47,4,24,160,11,0
+weak022,continuous,50,50,0,0,43.5,49,49,0,49,0,0,0
+weak022,exact_zero,50,49,1,0,42.5,49,49,0,48,0,2,0
+rarebenefit,continuous,50,50,0,0,49.0,48,47,0,31,0,10,0
+rarebenefit,exact_zero,50,48,2,0,78.0,34,41,11,26,0,4,0
+rareharm,continuous,50,50,0,0,30.5,44,2,0,42,0,0,0
+rareharm,exact_zero,50,50,0,0,30.5,42,1,0,40,0,0,0
+zero,continuous,50,49,1,0,48.0,50,50,4,41,0,0,0
+zero,exact_zero,50,46,4,1,57.5,48,48,2,25,160,12,0

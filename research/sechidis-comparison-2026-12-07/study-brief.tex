@@ -1,0 +1,37 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,enumitem,xcolor}
+\usepackage[top=27mm,bottom=25mm,left=25mm,right=25mm]{geometry}
+\usepackage{hyperref}
+\hypersetup{hidelinks,pdftitle={Estimating treatment effects after subgroup selection},pdfsubject={One-page research brief for Mark, Jeroen and Yusuf}}
+\definecolor{heading}{HTML}{194C5C}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist[enumerate]{leftmargin=1.65em,itemsep=4pt,topsep=2pt,parsep=0pt}
+\newcommand{\sectionline}[1]{\par\addvspace{7pt}{\large\bfseries\color{heading}#1}\par\nobreak}
+\begin{document}
+{\small Research brief for Mark, Jeroen and Yusuf \hfill 7 December 2026}\par
+\vspace{6pt}
+{\LARGE\bfseries Estimating treatment effects after subgroup selection\par}
+\vspace{3pt}
+\textbf{Research question.} For the same 20 patient profiles selected by B-SLIM, can Mark's empirical-Bayes prior give shorter intervals at comparable coverage, or reduce missed effects at comparable width?
+
+\sectionline{Mark's proposal}
+B-SLIM already gives each baseline profile a posterior distribution for its conditional average treatment effect (CATE). Mark proposes learning how common small, positive and negative effects are across the \emph{full} target population. We would use that learned distribution to update each profile's existing posterior and report a 95\% credible interval for the selected profiles. The premise is that a noisy, apparently large benefit might deserve more shrinkage. The risk is that a genuine benefit in a rare group might receive too much.
+
+\sectionline{The first experiment}
+\begin{enumerate}
+\item Simulate randomized trials with known CATEs and fit B-SLIM once per trial. Select the 20 profiles with the largest original posterior mean effects. Freeze those 20 for every comparison within that trial.
+\item For each selected profile, record its ordinary B-SLIM interval, its interval under Mark's learned prior, and the endpoints of the existing two-sided tolerance band. Compute the historical band on its original full panel before reading off the selected endpoints.
+\item Follow Mark's loop. Initialize the mixture parameters, update all CATE posteriors using the original posterior and the new-to-old prior ratio, sample CATEs, fit the mixture hyperparameters by maximum likelihood, and repeat until convergence. His example includes negative, near-zero and positive components with estimated proportions, nonzero locations and spreads.
+\end{enumerate}
+
+\sectionline{What would count as an improvement?}
+The primary outcomes are \textbf{false coverage rate (FCR)} and \textbf{mean interval width}. In each trial, count how many of the 20 reported intervals miss their true CATE; divide by 20 and average across trials. Also count which B-SLIM misses the new intervals rescue and which previously covered effects they lose.
+
+We would advance a version that improves coverage at similar width, or shortens intervals at similar coverage, while protecting rare genuine beneficiaries. Run the comparison at zero, at small nonzero effects and with rare large benefits. Report misses in the rare-benefit group separately so an overall average cannot hide them.
+
+\sectionline{Why start here?}
+Earlier Gaussian and native pilots evaluated restricted mixtures with several fixed component parameters. Their losses of coverage concern those coded variants. Mark's full hyperparameter-learning loop requires its own implementation and comparison. The deliverable is a paired table of FCR and width by scenario and method on the same 20 reported profiles.
+\end{document}

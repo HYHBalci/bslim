@@ -1,0 +1,12 @@
+# Keep compact synthetic evidence with the code.
+!*.csv
+!*.json
+!*.pdf
+!*.png
+__pycache__/
+*.bin
+*.csv.gz
+*.jsonl.gz
+*.dll
+*.o
+*.obj

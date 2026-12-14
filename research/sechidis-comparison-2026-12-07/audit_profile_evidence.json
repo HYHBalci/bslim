@@ -1,0 +1,1038 @@
+{
+  "design": "100 matched pairs, 95 common + 5 rare distinct equal-weight profiles; 3 Gaussian coefficients with prior covariance 4I; known pair-difference noise variance 2",
+  "trials_per_truth": 800,
+  "seed": 710203,
+  "coefficient_truths": {
+    "exact_null": [
+      0,
+      0,
+      0
+    ],
+    "weak_constant": [
+      0.22,
+      0,
+      0
+    ],
+    "smooth_positive": [
+      0.85,
+      0.6,
+      0
+    ],
+    "rare_strong": [
+      0.05,
+      0.15,
+      1.7
+    ]
+  },
+  "slab_sd_grid": [
+    0.25,
+    0.2871745887492587,
+    0.32987697769322355,
+    0.37892914162759955,
+    0.43527528164806206,
+    0.5,
+    0.5743491774985175,
+    0.6597539553864472,
+    0.7578582832551991,
+    0.8705505632961241,
+    1.0,
+    1.1486983549970349,
+    1.3195079107728946,
+    1.5157165665103984,
+    1.7411011265922485,
+    2.0000000000000004,
+    2.29739670999407,
+    2.6390158215457893,
+    3.0314331330207964,
+    3.4822022531844974,
+    4.0
+  ],
+  "narrow_sd": 0.1,
+  "signed_components_mean_sd": [
+    [
+      -1,
+      0.75
+    ],
+    [
+      0,
+      0.1
+    ],
+    [
+      1,
+      0.75
+    ]
+  ],
+  "weights_only_slab_sd": 1.0,
+  "floor_variant_minimum_slab_weight": 0.2,
+  "max_direct_check_error": 9.892087149410145e-14,
+  "results": {
+    "exact_null": {
+      "original": {
+        "selected_FCR": {
+          "estimate": 0.053375000000000006,
+          "trial_mcse": 0.007085532279112695
+        },
+        "whole_panel_miss_fraction": {
+          "estimate": 0.04895000000000001,
+          "trial_mcse": 0.004628386525268185
+        },
+        "width_on_selected": {
+          "estimate": 1.1171594080525113,
+          "trial_mcse": 0.006342421349624475
+        },
+        "paired_delta_FCR": {
+          "estimate": 0.0,
+          "trial_mcse": 0.0
+        },
+        "paired_delta_width": {
+          "estimate": 0.0,
+          "trial_mcse": 0.0
+        },
+        "paired_rescue_fraction": {
+          "estimate": 0.0,
+          "trial_mcse": 0.0
+        },
+        "paired_new_miss_fraction": {
+          "estimate": 0.0,
+          "trial_mcse": 0.0
+        },
+        "selected_rare_total": 1720,
+        "miss_given_selected_rare": {
+          "estimate": 0.0436046511627907,
+          "trial_mcse": 0.009365983086731549
+        },
+        "paired_delta_rare_miss": {
+          "estimate": 0.0,
+          "trial_mcse": 0.0
+        }
+      },
+      "fixed_mixture": {
+        "selected_FCR": {
+          "estimate": 0.0079375,
+          "trial_mcse": 0.002949856510744205
+        },
+        "whole_panel_miss_fraction": {
+          "estimate": 0.007925,
+          "trial_mcse": 0.0018430922942860375
+        },
+        "width_on_selected": {
+          "estimate": 0.7960866385800287,
+          "trial_mcse": 0.005623373621571438
+        },
+        "paired_delta_FCR": {
+          "estimate": -0.0454375,
+          "trial_mcse": 0.006417602181842762
+        },
+        "paired_delta_width": {
+          "estimate": -0.32107276947248264,
+          "trial_mcse": 0.0047568484477225545
+        },
+        "paired_rescue_fraction": {
+          "estimate": 0.04543749999999999,
+          "trial_mcse": 0.006417602181842762
+        },
+        "paired_new_miss_fraction": {
+          "estimate": 0.0,
+          "trial_mcse": 0.0
+        },
+        "selected_rare_total": 1720,
+        "miss_given_selected_rare": {
+          "estimate": 0.0029069767441860465,
+          "trial_mcse": 0.0029041418805624683
+        },
+        "paired_delta_rare_miss": {
+          "estimate": -0.040697674418604654,
+          "trial_mcse": 0.0089465672908422
+        }
+      },
+      "learned_mixture": {
+        "selected_FCR": {
+          "estimate": 0.012999999999999998,
+          "trial_mcse": 0.0037124844344245816
+        },
+        "whole_panel_miss_fraction": {
+          "estimate": 0.0196875,
+          "trial_mcse": 0.0031468098441010325
+        },
+        "width_on_selected": {
+          "estimate": 0.4278156942757371,
+          "trial_mcse": 0.005034996362787737
+        },
+        "paired_delta_FCR": {
+          "estimate": -0.040374999999999994,
+          "trial_mcse": 0.005887435910117806
+        },
+        "paired_delta_width": {
+          "estimate": -0.6893437137767742,
+          "trial_mcse": 0.007941075163461892
+        },
+        "paired_rescue_fraction": {
+          "estimate": 0.040374999999999994,
+          "trial_mcse": 0.005887435910117806
+        },
+        "paired_new_miss_fraction": {
+          "estimate": 0.0,
+          "trial_mcse": 0.0
+        },
+        "selected_rare_total": 1720,
+        "miss_given_selected_rare": {
+          "estimate": 0.0,
+          "trial_mcse": 0.0
+        },
+        "paired_delta_rare_miss": {
+          "estimate": -0.0436046511627907,
+          "trial_mcse": 0.009365983086731549
+        }
+      },
+      "weights_only": {
+        "selected_FCR": {
+          "estimate": 0.009875,
+          "trial_mcse": 0.0032776663710328653
+        },
+        "whole_panel_miss_fraction": {
+          "estimate": 0.00995,
+          "trial_mcse": 0.0023900077502610494
+        },
+        "width_on_selected": {
+          "estimate": 0.39115793476432503,
+          "trial_mcse": 0.00442621844040193
+        },
+        "paired_delta_FCR": {
+          "estimate": -0.0435,
+          "trial_mcse": 0.006252809130905438
+        },
+        "paired_delta_width": {
+          "estimate": -0.7260014732881862,
+          "trial_mcse": 0.007781416571932847
+        },
+        "paired_rescue_fraction": {
+          "estimate": 0.0435,
+          "trial_mcse": 0.006252809130905438
+        },
+        "paired_new_miss_fraction": {
+          "estimate": 0.0,
+          "trial_mcse": 0.0
+        },
+        "selected_rare_total": 1720,
+        "miss_given_selected_rare": {
+          "estimate": 0.0,
+          "trial_mcse": 0.0
+        },
+        "paired_delta_rare_miss": {
+          "estimate": -0.0436046511627907,
+          "trial_mcse": 0.009365983086731549
+        }
+      },
+      "weights_only_floor": {
+        "selected_FCR": {
+          "estimate": 0.0100625,
+          "trial_mcse": 0.003282319056730351
+        },
+        "whole_panel_miss_fraction": {
+          "estimate": 0.0099875,
+          "trial_mcse": 0.0023901065491590363
+        },
+        "width_on_selected": {
+          "estimate": 0.5932958843482854,
+          "trial_mcse": 0.006003594319814033
+        },
+        "paired_delta_FCR": {
+          "estimate": -0.04331249999999999,
+          "trial_mcse": 0.006247868456922429
+        },
+        "paired_delta_width": {
+          "estimate": -0.523863523704226,
+          "trial_mcse": 0.006782680044555311
+        },
+        "paired_rescue_fraction": {
+          "estimate": 0.04331249999999999,
+          "trial_mcse": 0.006247868456922429
+        },
+        "paired_new_miss_fraction": {
+          "estimate": 0.0,
+          "trial_mcse": 0.0
+        },
+        "selected_rare_total": 1720,
+        "miss_given_selected_rare": {
+          "estimate": 0.0017441860465116279,
+          "trial_mcse": 0.0017424851283374815
+        },
+        "paired_delta_rare_miss": {
+          "estimate": -0.04186046511627907,
+          "trial_mcse": 0.009004950073772326
+        }
+      },
+      "learned_signed": {
+        "selected_FCR": {
+          "estimate": 0.0110625,
+          "trial_mcse": 0.003496511061643126
+        },
+        "whole_panel_miss_fraction": {
+          "estimate": 0.01065,
+          "trial_mcse": 0.0026246943918889903
+        },
+        "width_on_selected": {
+          "estimate": 0.3908048634456779,
+          "trial_mcse": 0.004465068140276207
+        },
+        "paired_delta_FCR": {
+          "estimate": -0.0423125,
+          "trial_mcse": 0.006305010954281087
+        },
+        "paired_delta_width": {
+          "estimate": -0.7263545446068335,
+          "trial_mcse": 0.007788979643084597
+        },
+        "paired_rescue_fraction": {
+          "estimate": 0.043375000000000004,
+          "trial_mcse": 0.0062495165645322474
+        },
+        "paired_new_miss_fraction": {
+          "estimate": 0.0010625,
+          "trial_mcse": 0.0007624610158482597
+        },
+        "selected_rare_total": 1720,
+        "miss_given_selected_rare": {
+          "estimate": 0.0,
+          "trial_mcse": 0.0
+        },
+        "paired_delta_rare_miss": {
+          "estimate": -0.0436046511627907,
+          "trial_mcse": 0.009365983086731549
+        }
+      },
+      "fit": {
+        "mean_p": 0.8449903440475464,
+        "p_equals_one": 0.82375,
+        "p_equals_zero": 0.12875,
+        "signed_max_composite_optimality_gap": 2.44646144897942e-07
+      }
+    },
+    "weak_constant": {
+      "original": {
+        "selected_FCR": {
+          "estimate": 0.053062500000000005,
+          "trial_mcse": 0.0070594424196449715
+        },
+        "whole_panel_miss_fraction": {
+          "estimate": 0.0492875,
+          "trial_mcse": 0.004636082749343561
+        },
+        "width_on_selected": {
+          "estimate": 1.1177543516543884,
+          "trial_mcse": 0.0063456554813877625
+        },
+        "paired_delta_FCR": {
+          "estimate": 0.0,
+          "trial_mcse": 0.0
+        },
+        "paired_delta_width": {
+          "estimate": 0.0,
+          "trial_mcse": 0.0
+        },
+        "paired_rescue_fraction": {
+          "estimate": 0.0,
+          "trial_mcse": 0.0
+        },
+        "paired_new_miss_fraction": {
+          "estimate": 0.0,
+          "trial_mcse": 0.0
+        },
+        "selected_rare_total": 1726,
+        "miss_given_selected_rare": {
+          "estimate": 0.043453070683661645,
+          "trial_mcse": 0.009334640937546485
+        },
+        "paired_delta_rare_miss": {
+          "estimate": 0.0,
+          "trial_mcse": 0.0
+        }
+      },
+      "fixed_mixture": {
+        "selected_FCR": {
+          "estimate": 0.0115625,
+          "trial_mcse": 0.0034060671762604737
+        },
+        "whole_panel_miss_fraction": {
+          "estimate": 0.1269,
+          "trial_mcse": 0.007548975678344731
+        },
+        "width_on_selected": {
+          "estimate": 0.9436287192878926,
+          "trial_mcse": 0.006019862473203038
+        },
+        "paired_delta_FCR": {
+          "estimate": -0.0415,
+          "trial_mcse": 0.006460285916091258
+        },
+        "paired_delta_width": {
+          "estimate": -0.1741256323664959,
+          "trial_mcse": 0.005784957106231401
+        },
+        "paired_rescue_fraction": {
+          "estimate": 0.0440625,
+          "trial_mcse": 0.0062930988179992755
+        },
+        "paired_new_miss_fraction": {
+          "estimate": 0.0025624999999999997,
+          "trial_mcse": 0.0013599899661661443
+        },
+        "selected_rare_total": 1726,
+        "miss_given_selected_rare": {
+          "estimate": 0.0028968713789107765,
+          "trial_mcse": 0.00289406396152119
+        },
+        "paired_delta_rare_miss": {
+          "estimate": -0.04055619930475087,
+          "trial_mcse": 0.008916575328881921
+        }
+      },
+      "learned_mixture": {
+        "selected_FCR": {
+          "estimate": 0.29981250000000004,
+          "trial_mcse": 0.015096553653730457
+        },
+        "whole_panel_miss_fraction": {
+          "estimate": 0.385525,
+          "trial_mcse": 0.014404348719963284
+        },
+        "width_on_selected": {
+          "estimate": 0.5785012573530852,
+          "trial_mcse": 0.0074308717311670665
+        },
+        "paired_delta_FCR": {
+          "estimate": 0.24675,
+          "trial_mcse": 0.016783170973027933
+        },
+        "paired_delta_width": {
+          "estimate": -0.5392530943013034,
+          "trial_mcse": 0.009939425202353927
+        },
+        "paired_rescue_fraction": {
+          "estimate": 0.03868750000000001,
+          "trial_mcse": 0.005688668923600706
+        },
+        "paired_new_miss_fraction": {
+          "estimate": 0.2854375,
+          "trial_mcse": 0.014951572162480097
+        },
+        "selected_rare_total": 1726,
+        "miss_given_selected_rare": {
+          "estimate": 0.45307068366164543,
+          "trial_mcse": 0.0246746729946601
+        },
+        "paired_delta_rare_miss": {
+          "estimate": 0.40961761297798377,
+          "trial_mcse": 0.028428185562555008
+        }
+      },
+      "weights_only": {
+        "selected_FCR": {
+          "estimate": 0.33918750000000003,
+          "trial_mcse": 0.014619654970073422
+        },
+        "whole_panel_miss_fraction": {
+          "estimate": 0.48598749999999996,
+          "trial_mcse": 0.012078592490450842
+        },
+        "width_on_selected": {
+          "estimate": 0.5207866946450643,
+          "trial_mcse": 0.010432071639458432
+        },
+        "paired_delta_FCR": {
+          "estimate": 0.28612499999999996,
+          "trial_mcse": 0.016121798005570454
+        },
+        "paired_delta_width": {
+          "estimate": -0.5969676570093242,
+          "trial_mcse": 0.012373972046162876
+        },
+        "paired_rescue_fraction": {
+          "estimate": 0.0320625,
+          "trial_mcse": 0.005144972282911484
+        },
+        "paired_new_miss_fraction": {
+          "estimate": 0.3181875,
+          "trial_mcse": 0.01448440488199876
+        },
+        "selected_rare_total": 1726,
+        "miss_given_selected_rare": {
+          "estimate": 0.697566628041715,
+          "trial_mcse": 0.021883217138797997
+        },
+        "paired_delta_rare_miss": {
+          "estimate": 0.6541135573580533,
+          "trial_mcse": 0.02665961130478242
+        }
+      },
+      "weights_only_floor": {
+        "selected_FCR": {
+          "estimate": 0.05125,
+          "trial_mcse": 0.006633715369195408
+        },
+        "whole_panel_miss_fraction": {
+          "estimate": 0.249575,
+          "trial_mcse": 0.010093233670442675
+        },
+        "width_on_selected": {
+          "estimate": 0.7912325964838496,
+          "trial_mcse": 0.007757835023165155
+        },
+        "paired_delta_FCR": {
+          "estimate": -0.0018125000000000003,
+          "trial_mcse": 0.007337078144555341
+        },
+        "paired_delta_width": {
+          "estimate": -0.3265217551705389,
+          "trial_mcse": 0.008471025868818548
+        },
+        "paired_rescue_fraction": {
+          "estimate": 0.0320625,
+          "trial_mcse": 0.005144972282911484
+        },
+        "paired_new_miss_fraction": {
+          "estimate": 0.03025,
+          "trial_mcse": 0.004993417130913873
+        },
+        "selected_rare_total": 1726,
+        "miss_given_selected_rare": {
+          "estimate": 0.004634994206257242,
+          "trial_mcse": 0.003269024697586693
+        },
+        "paired_delta_rare_miss": {
+          "estimate": -0.0388180764774044,
+          "trial_mcse": 0.00849780822478835
+        }
+      },
+      "learned_signed": {
+        "selected_FCR": {
+          "estimate": 0.3560625,
+          "trial_mcse": 0.014795651066454895
+        },
+        "whole_panel_miss_fraction": {
+          "estimate": 0.49495000000000006,
+          "trial_mcse": 0.01191465518322578
+        },
+        "width_on_selected": {
+          "estimate": 0.5368088520775403,
+          "trial_mcse": 0.010985482923830359
+        },
+        "paired_delta_FCR": {
+          "estimate": 0.303,
+          "trial_mcse": 0.015709532910954116
+        },
+        "paired_delta_width": {
+          "estimate": -0.5809454995768484,
+          "trial_mcse": 0.012800126137323972
+        },
+        "paired_rescue_fraction": {
+          "estimate": 0.02375,
+          "trial_mcse": 0.004408673823396484
+        },
+        "paired_new_miss_fraction": {
+          "estimate": 0.32675,
+          "trial_mcse": 0.014484657521128362
+        },
+        "selected_rare_total": 1726,
+        "miss_given_selected_rare": {
+          "estimate": 0.6993047508690614,
+          "trial_mcse": 0.021962976568877607
+        },
+        "paired_delta_rare_miss": {
+          "estimate": 0.6558516801853997,
+          "trial_mcse": 0.02589500607515035
+        }
+      },
+      "fit": {
+        "mean_p": 0.4904232108592987,
+        "p_equals_one": 0.45875,
+        "p_equals_zero": 0.4775,
+        "signed_max_composite_optimality_gap": 3.9992402656174875e-07
+      }
+    },
+    "smooth_positive": {
+      "original": {
+        "selected_FCR": {
+          "estimate": 0.050499999999999996,
+          "trial_mcse": 0.006769816320718777
+        },
+        "whole_panel_miss_fraction": {
+          "estimate": 0.049425,
+          "trial_mcse": 0.004649400000990613
+        },
+        "width_on_selected": {
+          "estimate": 1.0689110437006126,
+          "trial_mcse": 0.0048013058217626315
+        },
+        "paired_delta_FCR": {
+          "estimate": 0.0,
+          "trial_mcse": 0.0
+        },
+        "paired_delta_width": {
+          "estimate": 0.0,
+          "trial_mcse": 0.0
+        },
+        "paired_rescue_fraction": {
+          "estimate": 0.0,
+          "trial_mcse": 0.0
+        },
+        "paired_new_miss_fraction": {
+          "estimate": 0.0,
+          "trial_mcse": 0.0
+        },
+        "selected_rare_total": 1228,
+        "miss_given_selected_rare": {
+          "estimate": 0.061074918566775244,
+          "trial_mcse": 0.012859896405385552
+        },
+        "paired_delta_rare_miss": {
+          "estimate": 0.0,
+          "trial_mcse": 0.0
+        }
+      },
+      "fixed_mixture": {
+        "selected_FCR": {
+          "estimate": 0.0443125,
+          "trial_mcse": 0.006523475211935614
+        },
+        "whole_panel_miss_fraction": {
+          "estimate": 0.08134999999999999,
+          "trial_mcse": 0.005564720749622266
+        },
+        "width_on_selected": {
+          "estimate": 1.0393516785449366,
+          "trial_mcse": 0.004585811955099772
+        },
+        "paired_delta_FCR": {
+          "estimate": -0.0061875,
+          "trial_mcse": 0.00512620324942159
+        },
+        "paired_delta_width": {
+          "estimate": -0.02955936515567611,
+          "trial_mcse": 0.0009250850042389116
+        },
+        "paired_rescue_fraction": {
+          "estimate": 0.0203125,
+          "trial_mcse": 0.0038363385599580204
+        },
+        "paired_new_miss_fraction": {
+          "estimate": 0.014124999999999999,
+          "trial_mcse": 0.0033516260554049115
+        },
+        "selected_rare_total": 1228,
+        "miss_given_selected_rare": {
+          "estimate": 0.004071661237785016,
+          "trial_mcse": 0.004063284067978144
+        },
+        "paired_delta_rare_miss": {
+          "estimate": -0.057003257328990226,
+          "trial_mcse": 0.012298717168808124
+        }
+      },
+      "learned_mixture": {
+        "selected_FCR": {
+          "estimate": 0.08556249999999999,
+          "trial_mcse": 0.00890305059401197
+        },
+        "whole_panel_miss_fraction": {
+          "estimate": 0.0676375,
+          "trial_mcse": 0.005537594078425147
+        },
+        "width_on_selected": {
+          "estimate": 1.0060032258053304,
+          "trial_mcse": 0.003566592800444575
+        },
+        "paired_delta_FCR": {
+          "estimate": 0.0350625,
+          "trial_mcse": 0.00761786781223548
+        },
+        "paired_delta_width": {
+          "estimate": -0.06290781789528252,
+          "trial_mcse": 0.0016062400913186504
+        },
+        "paired_rescue_fraction": {
+          "estimate": 0.015,
+          "trial_mcse": 0.0031431730657333263
+        },
+        "paired_new_miss_fraction": {
+          "estimate": 0.0500625,
+          "trial_mcse": 0.00684138835401489
+        },
+        "selected_rare_total": 1228,
+        "miss_given_selected_rare": {
+          "estimate": 0.012214983713355049,
+          "trial_mcse": 0.005639077329671457
+        },
+        "paired_delta_rare_miss": {
+          "estimate": -0.048859934853420196,
+          "trial_mcse": 0.011234427039732925
+        }
+      },
+      "weights_only": {
+        "selected_FCR": {
+          "estimate": 0.0471875,
+          "trial_mcse": 0.006700873688551732
+        },
+        "whole_panel_miss_fraction": {
+          "estimate": 0.053200000000000004,
+          "trial_mcse": 0.004825556443949461
+        },
+        "width_on_selected": {
+          "estimate": 1.021416826528577,
+          "trial_mcse": 0.003860089941210233
+        },
+        "paired_delta_FCR": {
+          "estimate": -0.0033125000000000003,
+          "trial_mcse": 0.004792914610941053
+        },
+        "paired_delta_width": {
+          "estimate": -0.04749421717203586,
+          "trial_mcse": 0.0009418831793988802
+        },
+        "paired_rescue_fraction": {
+          "estimate": 0.0169375,
+          "trial_mcse": 0.003439763448685991
+        },
+        "paired_new_miss_fraction": {
+          "estimate": 0.013625,
+          "trial_mcse": 0.0033048792720011926
+        },
+        "selected_rare_total": 1228,
+        "miss_given_selected_rare": {
+          "estimate": 0.009771986970684038,
+          "trial_mcse": 0.004697108837258995
+        },
+        "paired_delta_rare_miss": {
+          "estimate": -0.05130293159609121,
+          "trial_mcse": 0.011337459801145108
+        }
+      },
+      "weights_only_floor": {
+        "selected_FCR": {
+          "estimate": 0.0471875,
+          "trial_mcse": 0.006700873688551732
+        },
+        "whole_panel_miss_fraction": {
+          "estimate": 0.053200000000000004,
+          "trial_mcse": 0.004825556443949461
+        },
+        "width_on_selected": {
+          "estimate": 1.021416826528577,
+          "trial_mcse": 0.003860089941210233
+        },
+        "paired_delta_FCR": {
+          "estimate": -0.0033125000000000003,
+          "trial_mcse": 0.004792914610941053
+        },
+        "paired_delta_width": {
+          "estimate": -0.04749421717203586,
+          "trial_mcse": 0.0009418831793988802
+        },
+        "paired_rescue_fraction": {
+          "estimate": 0.0169375,
+          "trial_mcse": 0.003439763448685991
+        },
+        "paired_new_miss_fraction": {
+          "estimate": 0.013625,
+          "trial_mcse": 0.0033048792720011926
+        },
+        "selected_rare_total": 1228,
+        "miss_given_selected_rare": {
+          "estimate": 0.009771986970684038,
+          "trial_mcse": 0.004697108837258995
+        },
+        "paired_delta_rare_miss": {
+          "estimate": -0.05130293159609121,
+          "trial_mcse": 0.011337459801145108
+        }
+      },
+      "learned_signed": {
+        "selected_FCR": {
+          "estimate": 0.039749999999999994,
+          "trial_mcse": 0.006084119082189123
+        },
+        "whole_panel_miss_fraction": {
+          "estimate": 0.0485875,
+          "trial_mcse": 0.004695666769767993
+        },
+        "width_on_selected": {
+          "estimate": 0.988468554940163,
+          "trial_mcse": 0.003323670832920255
+        },
+        "paired_delta_FCR": {
+          "estimate": -0.01075,
+          "trial_mcse": 0.0029907947006065907
+        },
+        "paired_delta_width": {
+          "estimate": -0.08044248876044982,
+          "trial_mcse": 0.001488473066011551
+        },
+        "paired_rescue_fraction": {
+          "estimate": 0.012312500000000002,
+          "trial_mcse": 0.002936334748778416
+        },
+        "paired_new_miss_fraction": {
+          "estimate": 0.0015625,
+          "trial_mcse": 0.000580700877452275
+        },
+        "selected_rare_total": 1228,
+        "miss_given_selected_rare": {
+          "estimate": 0.03745928338762215,
+          "trial_mcse": 0.008336422754352805
+        },
+        "paired_delta_rare_miss": {
+          "estimate": -0.023615635179153095,
+          "trial_mcse": 0.007073003793515518
+        }
+      },
+      "fit": {
+        "mean_p": 0.0001471090316772461,
+        "p_equals_one": 0.0,
+        "p_equals_zero": 0.9825,
+        "signed_max_composite_optimality_gap": 1.7145774355853405e-07
+      }
+    },
+    "rare_strong": {
+      "original": {
+        "selected_FCR": {
+          "estimate": 0.0520625,
+          "trial_mcse": 0.006105058643738967
+        },
+        "whole_panel_miss_fraction": {
+          "estimate": 0.0485375,
+          "trial_mcse": 0.004638257961059212
+        },
+        "width_on_selected": {
+          "estimate": 1.338707292649809,
+          "trial_mcse": 0.0010862338404981976
+        },
+        "paired_delta_FCR": {
+          "estimate": 0.0,
+          "trial_mcse": 0.0
+        },
+        "paired_delta_width": {
+          "estimate": 0.0,
+          "trial_mcse": 0.0
+        },
+        "paired_rescue_fraction": {
+          "estimate": 0.0,
+          "trial_mcse": 0.0
+        },
+        "paired_new_miss_fraction": {
+          "estimate": 0.0,
+          "trial_mcse": 0.0
+        },
+        "selected_rare_total": 3945,
+        "miss_given_selected_rare": {
+          "estimate": 0.03650190114068441,
+          "trial_mcse": 0.005447812053160499
+        },
+        "paired_delta_rare_miss": {
+          "estimate": 0.0,
+          "trial_mcse": 0.0
+        }
+      },
+      "fixed_mixture": {
+        "selected_FCR": {
+          "estimate": 0.05449999999999999,
+          "trial_mcse": 0.004020792330337968
+        },
+        "whole_panel_miss_fraction": {
+          "estimate": 0.030449999999999998,
+          "trial_mcse": 0.002848884352262427
+        },
+        "width_on_selected": {
+          "estimate": 1.1089215962449799,
+          "trial_mcse": 0.004581710800534659
+        },
+        "paired_delta_FCR": {
+          "estimate": 0.0024375000000000004,
+          "trial_mcse": 0.006053416126509755
+        },
+        "paired_delta_width": {
+          "estimate": -0.22978569640482868,
+          "trial_mcse": 0.004608517186833277
+        },
+        "paired_rescue_fraction": {
+          "estimate": 0.036375000000000005,
+          "trial_mcse": 0.005272826812725433
+        },
+        "paired_new_miss_fraction": {
+          "estimate": 0.0388125,
+          "trial_mcse": 0.002722390092263702
+        },
+        "selected_rare_total": 3945,
+        "miss_given_selected_rare": {
+          "estimate": 0.1835234474017744,
+          "trial_mcse": 0.012235899648820537
+        },
+        "paired_delta_rare_miss": {
+          "estimate": 0.14702154626108999,
+          "trial_mcse": 0.011630082863530443
+        }
+      },
+      "learned_mixture": {
+        "selected_FCR": {
+          "estimate": 0.2215625,
+          "trial_mcse": 0.006738633278734574
+        },
+        "whole_panel_miss_fraction": {
+          "estimate": 0.0911125,
+          "trial_mcse": 0.003915269255922314
+        },
+        "width_on_selected": {
+          "estimate": 0.6633077580532719,
+          "trial_mcse": 0.010517508216458294
+        },
+        "paired_delta_FCR": {
+          "estimate": 0.16949999999999998,
+          "trial_mcse": 0.007617026083580614
+        },
+        "paired_delta_width": {
+          "estimate": -0.6753995345965366,
+          "trial_mcse": 0.010554624788070824
+        },
+        "paired_rescue_fraction": {
+          "estimate": 0.029375,
+          "trial_mcse": 0.004792256135405762
+        },
+        "paired_new_miss_fraction": {
+          "estimate": 0.198875,
+          "trial_mcse": 0.0058183532474309135
+        },
+        "selected_rare_total": 3945,
+        "miss_given_selected_rare": {
+          "estimate": 0.7105196451204056,
+          "trial_mcse": 0.015861666910909684
+        },
+        "paired_delta_rare_miss": {
+          "estimate": 0.6740177439797211,
+          "trial_mcse": 0.016367983518507337
+        }
+      },
+      "weights_only": {
+        "selected_FCR": {
+          "estimate": 0.19943750000000002,
+          "trial_mcse": 0.006857918747997104
+        },
+        "whole_panel_miss_fraction": {
+          "estimate": 0.08227500000000001,
+          "trial_mcse": 0.0036713081589874485
+        },
+        "width_on_selected": {
+          "estimate": 0.6455236836279729,
+          "trial_mcse": 0.012243060056115114
+        },
+        "paired_delta_FCR": {
+          "estimate": 0.14737499999999998,
+          "trial_mcse": 0.0088496239481562
+        },
+        "paired_delta_width": {
+          "estimate": -0.6931836090218357,
+          "trial_mcse": 0.012259366660269144
+        },
+        "paired_rescue_fraction": {
+          "estimate": 0.0336875,
+          "trial_mcse": 0.005096015197515028
+        },
+        "paired_new_miss_fraction": {
+          "estimate": 0.18106250000000002,
+          "trial_mcse": 0.006420009015717178
+        },
+        "selected_rare_total": 3945,
+        "miss_given_selected_rare": {
+          "estimate": 0.6091254752851711,
+          "trial_mcse": 0.01691384880449026
+        },
+        "paired_delta_rare_miss": {
+          "estimate": 0.5726235741444867,
+          "trial_mcse": 0.017564311079153946
+        }
+      },
+      "weights_only_floor": {
+        "selected_FCR": {
+          "estimate": 0.091,
+          "trial_mcse": 0.005505600743736945
+        },
+        "whole_panel_miss_fraction": {
+          "estimate": 0.05311249999999999,
+          "trial_mcse": 0.003672179571888846
+        },
+        "width_on_selected": {
+          "estimate": 0.9774387319513187,
+          "trial_mcse": 0.006540086160649212
+        },
+        "paired_delta_FCR": {
+          "estimate": 0.0389375,
+          "trial_mcse": 0.007066043364445393
+        },
+        "paired_delta_width": {
+          "estimate": -0.36126856069849,
+          "trial_mcse": 0.006564247572996058
+        },
+        "paired_rescue_fraction": {
+          "estimate": 0.033624999999999995,
+          "trial_mcse": 0.005085392141742279
+        },
+        "paired_new_miss_fraction": {
+          "estimate": 0.0725625,
+          "trial_mcse": 0.004491552158572688
+        },
+        "selected_rare_total": 3945,
+        "miss_given_selected_rare": {
+          "estimate": 0.2770595690747782,
+          "trial_mcse": 0.014538857273251469
+        },
+        "paired_delta_rare_miss": {
+          "estimate": 0.24055766793409378,
+          "trial_mcse": 0.014318741009332761
+        }
+      },
+      "learned_signed": {
+        "selected_FCR": {
+          "estimate": 0.1691875,
+          "trial_mcse": 0.0070035941822055746
+        },
+        "whole_panel_miss_fraction": {
+          "estimate": 0.0767375,
+          "trial_mcse": 0.003936563797953323
+        },
+        "width_on_selected": {
+          "estimate": 0.7200164531282555,
+          "trial_mcse": 0.012212251334263687
+        },
+        "paired_delta_FCR": {
+          "estimate": 0.117125,
+          "trial_mcse": 0.008715660984787797
+        },
+        "paired_delta_width": {
+          "estimate": -0.6186908395215532,
+          "trial_mcse": 0.01218830265879316
+        },
+        "paired_rescue_fraction": {
+          "estimate": 0.03225,
+          "trial_mcse": 0.004987147122406322
+        },
+        "paired_new_miss_fraction": {
+          "estimate": 0.149375,
+          "trial_mcse": 0.006397928655635608
+        },
+        "selected_rare_total": 3945,
+        "miss_given_selected_rare": {
+          "estimate": 0.47959442332065905,
+          "trial_mcse": 0.017287244163335037
+        },
+        "paired_delta_rare_miss": {
+          "estimate": 0.44309252217997463,
+          "trial_mcse": 0.017590882881181928
+        }
+      },
+      "fit": {
+        "mean_p": 0.7719317722320557,
+        "p_equals_one": 0.4675,
+        "p_equals_zero": 0.185,
+        "signed_max_composite_optimality_gap": 8.54900052305041e-07
+      }
+    }
+  }
+}

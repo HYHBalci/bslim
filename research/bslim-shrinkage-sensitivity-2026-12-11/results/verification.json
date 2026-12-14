@@ -1,0 +1,17 @@
+{
+  "marginal_density_relative_error": 8.881784197001252e-16,
+  "baseline_endpoint_error": 0.0,
+  "minimum_weight_ess": 2428.6079155261864,
+  "maximum_weight": 0.0024029218362745302,
+  "all_original_chains_pass": true,
+  "method": "Joint posterior reweighting with all local scales analytically integrated out",
+  "scales": [
+    0.5,
+    1.0,
+    2.0,
+    4.0,
+    8.0
+  ],
+  "trials": 350,
+  "decision_rule": "Largest prefix with mean posterior sign error <= .05 on the complete profile grid"
+}

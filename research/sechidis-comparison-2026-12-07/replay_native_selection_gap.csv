@@ -1,0 +1,5 @@
+"scenario","method","trials","selected_total","panel_total","selected_misses","panel_misses","selected_fcr","panel_fcr","selected_minus_panel_fcr","paired_mcse_gap","selected_rescued_vs_bslim","selected_new_misses_vs_bslim","panel_rescued_vs_bslim","panel_new_misses_vs_bslim"
+"aligned","bslim_equal_tailed",16,64,256,8,17,0.125,0.06640625,0.05859375,0.0320058334119865,0,0,0,0
+"aligned","legacy_tolerance",16,64,256,1,1,0.015625,0.00390625,0.01171875,0.01171875,7,0,16,0
+"displaced","bslim_equal_tailed",16,64,256,60,161,0.9375,0.62890625,0.30859375,0.0293532443816551,0,0,0,0
+"displaced","legacy_tolerance",16,64,256,58,149,0.90625,0.58203125,0.32421875,0.0256546766671465,2,0,12,0

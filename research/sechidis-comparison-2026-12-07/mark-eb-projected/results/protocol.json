@@ -1,0 +1,53 @@
+{
+  "protocol": "projected-spike-v1",
+  "trial_ids": [
+    7001,
+    7350
+  ],
+  "profiles_per_trial": 20,
+  "sd_bounds": [
+    0.25,
+    4.0
+  ],
+  "starts": [
+    [
+      0.5,
+      0.55
+    ],
+    [
+      0.2,
+      1.0
+    ]
+  ],
+  "draws_per_profile": 64,
+  "eb_seed": "5150000 + trial",
+  "covariance_shape": "identity with intercept",
+  "design": "participant centering and sample SD",
+  "grid_step": 0.008,
+  "log_sd_step": 0.035,
+  "maximum_iterations": 240,
+  "convergence_updates": 5,
+  "ks_tolerance": 0.002,
+  "log_evidence_tolerance": 0.0001,
+  "sensitivity_ids": [
+    7001,
+    7002,
+    7003,
+    7004,
+    7005,
+    7006,
+    7007
+  ],
+  "sha256": {
+    "research/sechidis-comparison-2026-12-07/mark-eb-projected/README.md": "292880fc6b962ac268a9cd640eee76c0e7efc1692819035cf3205ebc3c79a0e0",
+    "research/sechidis-comparison-2026-12-07/mark-eb-projected/projected_update.py": "056d5bac35672ded715fda962c92fd34ad488fd0e57f9e583ab54b80417a3a1c",
+    "research/sechidis-comparison-2026-12-07/mark-eb-projected/verify_projected.py": "bf98376bdd9d608a0435498d33d02184c58be9bfc12ced8f396427dd378def72",
+    "research/sechidis-comparison-2026-12-07/mark-eb-projected/run_projected.py": "a3a3f010615f98c3c3cb4166c8278809d4af1d2541b3ff717db2f2b59035eb41",
+    "research/sechidis-comparison-2026-12-07/mark-eb/native_eb.py": "da5afe493f39d4b62fdd380bd56a96aa12277395d5fa4074d4f9f1babd667090",
+    "research/sechidis-comparison-2026-12-07/mark-eb/mixture_update.py": "81db46460c8a6d19bda6acfa32b89bf627a082735bfe215d9517e818039b6c8f",
+    "research/sechidis-comparison-2026-12-07/mark-eb/results/protocol.json": "774583201ec4104d25e0ffc92101eafca3bb5b29fd1af80e9b936be766d996c3",
+    "research/sechidis-comparison-2026-12-07/proposal.tex": "cbe632b6d4b7545808072fb42b2983dd3657c29ec170557cd3f5a0a08ab4e54f",
+    "research/sechidis-comparison-2026-12-07/native-pilot-overview.tex": "985140d707c6454e8f5c5a66e56500828b6f318d0b91091db92245462911166e",
+    "research/sechidis-comparison-2026-12-07/mark-eb-projected/results/verification.json": "25db1bd5c788d7e24d79d31b5d2e9f87b7120a52fd593ad1be8dea647002b0cd"
+  }
+}

@@ -1,0 +1,105 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,booktabs,tabularx,array,enumitem,amsmath,fancyhdr,xcolor}
+\usepackage[top=24mm,bottom=23mm,left=24mm,right=24mm,headheight=14pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Following Mark's proposal for CATE intervals},pdfsubject={Corrected three-page research plan for Mark, Jeroen and Yusuf}}
+\definecolor{ink}{HTML}{174859}
+\pagestyle{fancy}\fancyhf{}\lhead{\small Intervals after selection}\rhead{\small Mark's proposed empirical-Bayes procedure}\cfoot{\small\thepage\ of 3}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlist[enumerate]{leftmargin=1.7em,itemsep=5pt,topsep=2pt,parsep=0pt}
+\newcommand{\titleline}[1]{{\LARGE\bfseries\color{ink}#1}\par}
+\newcommand{\sub}[1]{\par\addvspace{5pt}{\large\bfseries\color{ink}#1}\par\nobreak}
+\begin{document}
+\titleline{Following Mark's proposal}
+\textbf{Corrected scope, 7 December 2026.} Investigate Mark's empirical-Bayes procedure for updating existing B-SLIM CATE posteriors. Compare its reported intervals with ordinary B-SLIM and the existing tolerance band on the same 20 profiles in each simulated trial.
+
+The source for the method is Mark's email reproduced in the research conversation. His email specifies a mixture family, a posterior update and an iterative way to estimate the mixture parameters. The comparisons and simulation settings are the evaluation requested by Yusuf.
+
+\sub{The prior in Mark's email}
+Let $t$ denote a CATE. Mark proposes, as an example,
+\[
+g_\theta(t)=
+p_- F(t;\mu_-,\sigma_-)
++p_0 F_0(t;0,\sigma_0)
++p_+ F(t;\mu_+,\sigma_+),
+\qquad p_+=1-p_--p_0.
+\]
+The three components describe effects centered below zero, near zero and above zero. The central component has its center fixed at zero. The other locations, the component spreads and the two free proportions belong to the hyperparameters $\theta$. Component probabilities sum to one.
+
+\textbf{Choose the allowable prior family before estimating its parameters.} Mark explicitly makes the choice of $F$ a research question in his email. He reports good experience with simple parametric mixtures and warns that fully nonparametric priors can be too flexible and give liberal inference. Specify the component families and the central component first. Then estimate their proportions, nonzero locations and spreads inside that family. Those fitted parameters allow the complete prior shape to adapt.
+
+For the first comparison, specify two simple candidates already motivated by the email, the subsequent discussion and Mark's published work. The initial component choice for $F$ is Gaussian. This is an implementation choice for investigation.
+\begin{enumerate}
+\item \textbf{Continuous central component.} Use Gaussian components centered below, at and above zero. Estimate proportions, the two nonzero locations and all component spreads. Hold the central location at zero.
+\item \textbf{Exact-zero central component.} Replace the central component by a point mass at zero and estimate its proportion together with the parameters of the two continuous Gaussian components. Mark's published work includes this representation.
+\end{enumerate}
+Compare these candidates with the same reporting rule. The central representation changes the evidence calculation. Record each family's precise specification and its numerical behavior. Mark's paper also describes nonparametric refinement with shape restrictions. His email motivates starting with simple mixtures.
+
+\sub{The update for one profile}
+For profile $i$, let $g_{i,\mathrm{old}}(t)$ be the CATE prior induced by the original coefficient prior and its baseline characteristics. Let $f_{i,\mathrm{old}}(t\mid D)$ be the existing B-SLIM posterior. Mark's update is
+\[
+f_{i,\theta}(t\mid D)=
+\frac{f_{i,\mathrm{old}}(t\mid D)\,
+      g_\theta(t)/g_{i,\mathrm{old}}(t)}
+{\displaystyle\int f_{i,\mathrm{old}}(u\mid D)\,
+      g_\theta(u)/g_{i,\mathrm{old}}(u)\,du}.
+\]
+The denominator makes the revised density integrate to one. Each iteration starts from the original B-SLIM posterior and original induced prior.
+
+Mark proposes a common revised prior across profiles. The original induced prior can differ by profile because the CATE is a function of its covariates. He presents updating the stored posterior as a way to avoid refitting the outcome model.
+
+\newpage
+\titleline{The empirical-Bayes loop}
+\textbf{First specify the prior family and its central component.} The empirical-Bayes loop below then estimates its parameters following the sequence in Mark's email.
+\begin{enumerate}
+\item \textbf{Initialize the mixture parameters.} Record the chosen component family and starting values for $\theta^{(0)}$.
+\item \textbf{Update all CATE posteriors.} Apply the prior-ratio formula using $g_{\theta^{(k)}}$ and normalize each profile's density with a one-dimensional integral.
+\item \textbf{Sample CATEs from those updated posteriors.} In the first implementation, pool draws across all trial-participant profiles, with an equal contribution from each participant. Increasing the numerical draw count improves the approximation to the posterior mixture.
+\item \textbf{Fit the mixture by maximum likelihood.} Estimate the proportions, nonzero component locations and component spreads from those sampled CATEs, respecting the chosen family and the central location at zero. This supplies $\theta^{(k+1)}$.
+\item \textbf{Repeat until convergence.} Recompute the revised posteriors against the same original B-SLIM posterior and prior, then repeat the sampling and fitting steps.
+\item \textbf{Calculate credible intervals.} At the final parameter estimate, normalize the revised posterior again and calculate the chosen interval for each reported profile. Mark mentions ordinary credible intervals and suggests examining HPD intervals as a possible comparison.
+\end{enumerate}
+
+\sub{What the maximum-likelihood fit means}
+If $z_1^{(k)},\ldots,z_M^{(k)}$ are the pooled posterior draws at iteration $k$, the fitting step maximizes
+\[
+\theta^{(k+1)}
+\in\operatorname*{arg\,max}_{\theta}
+\sum_{m=1}^{M}\log g_\theta\!\left(z_m^{(k)}\right).
+\]
+The sampled CATEs provide a numerical representation of the current empirical mixture of posteriors. This likelihood is for fitting the proposed prior to that mixture. The observed trial outcomes still enter through the original B-SLIM posteriors.
+
+\sub{Implementation choices to document}
+The distribution family, population of profiles, initial values, number of numerical draws and convergence tolerance must be recorded. Component collapse, nonconvergence and sensitivity to initialization must be reported. These are implementation checks for the stated procedure. The comparison should first assess the procedure with its stated maximum-likelihood fitting step.
+
+\sub{The question left open by the email}
+The CATEs share a fitted treatment surface. How well the empirical-Bayes procedure transfers from Mark's high-dimensional setting to these dependent profile effects is part of the investigation. The simulation assesses that behavior using known CATE truths.
+
+\newpage
+\titleline{How we will compare the intervals}
+\sub{One reporting set in each trial}
+Fit B-SLIM once per simulated trial and use its original posterior means to nominate 20 reporting profiles. Save their identities. Learn the revised prior across all participant profiles in the trial, then report each method's intervals on those same 20. The existing reporting grid can be retained for the paired comparison.
+
+The three constructions are ordinary B-SLIM credible intervals, credible intervals after Mark's iterative empirical-Bayes update, and the endpoints of the existing tolerance band. The tolerance band uses its existing whole-panel calculation.
+
+\sub{What we measure}
+In a trial, count the reported intervals that miss their profile's true CATE and divide by 20. Average this fraction across independent trials to estimate FCR. Record mean interval width alongside it. Count the effects newly covered by the update and the effects whose coverage is lost. Report weak effects and rare beneficiaries separately.
+
+\sub{Execution order}
+\begin{enumerate}
+\item \textbf{Specify the two candidate families.} Record their component distributions, free parameters and representation of zero before fitting them.
+\item \textbf{Check the update on one native trial.} Verify the original induced priors, prior-ratio normalization and posterior sampling. For the exact atom, check the evidence at zero as well as the continuous-component integrals.
+\item \textbf{Run Mark's loop.} Learn each prior across the full population. Inspect the fitted proportions, locations, spreads and numerical convergence. Compare repeated numerical runs and report any component collapse.
+\item \textbf{Run the paired interval comparison.} Use the existing smooth, weak, rare-benefit, rare-harm and zero scenarios. Freeze the same 20 nominations for every method in each trial and report FCR and width together.
+\end{enumerate}
+Use the existing native fits for implementation checks where their stored information is sufficient. Evaluate the completed implementation on new simulated trials. Numerical convergence and interval performance are distinct outcomes.
+
+\sub{How to interpret the completed pilot}
+The 350-trial pilot used restricted priors. Its three-component fit estimated proportions with fixed component shapes, and its two-component fits fixed both centers at zero. They directly optimized population-weighted composite evidence. Those results describe the coded variants. Evaluation of the full procedure in Mark's email remains pending.
+
+\sub{The deliverable for Mark and Jeroen}
+A checked implementation of the stated empirical-Bayes loop, followed by a paired table of FCR and width for the three interval constructions on the identical 20 reported profiles. State which family was used, which hyperparameters were estimated, whether the loop converged, and what happened to weak and rare effects.
+
+\textit{Source.} Mark's email in the research conversation, including his steps 1--5 and the reference to the attached ShrinkSeq article.
+\end{document}

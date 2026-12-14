@@ -1,0 +1,252 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,tabularx,array,enumitem,xcolor,fancyhdr,microtype}
+\usepackage[top=22mm,bottom=21mm,left=22mm,right=22mm,headheight=14pt]{geometry}
+\usepackage[colorlinks=true,urlcolor=teal!70!black,linkcolor=teal!70!black]{hyperref}
+\hypersetup{pdftitle={Comparing B-SLIM, tolerance bounds and empirical Bayes for selected treatment effects}}
+\definecolor{ink}{HTML}{183E51}
+\pagestyle{fancy}\fancyhf{}\lhead{\small Selected treatment effects}\rhead{\small Comparison protocol \(\cdot\) 7 December 2026}\cfoot{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlist{leftmargin=*,topsep=2pt,itemsep=3pt,parsep=1pt}
+\newcommand{\head}[1]{{\Large\bfseries\color{ink}#1}\par}
+\newcommand{\sub}[1]{\par{\normalsize\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\D}{\Delta}
+\newcommand{\fn}[1]{{\small\path{#1}}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\begin{document}
+{\small\bfseries\color{ink} RESEARCH PROPOSAL \quad / \quad BIGSTATS AND THE SECHIDIS COLLABORATION}\par
+{\LARGE\bfseries Can an empirical-Bayes prior improve B-SLIM intervals after selection?}\par
+{\large Comparing ordinary B-SLIM, empirical Bayes and the existing tolerance band on the same reported profiles}\par
+\smallskip
+\textbf{For discussion with Mark, Jeroen and Yusuf \(\cdot\) 7 December 2026.}
+Mark's email asks how to obtain \emph{goede intervallen na selectie} (good intervals after selection). He proposes learning a common CATE prior by repeatedly updating posteriors, sampling CATEs from them and fitting mixture hyperparameters by maximum likelihood. His example has negative, central and positive components.
+
+\textbf{Scope correction, 7 December 2026.} The corrected accompanying three-page plan specifies the procedure from Mark's email. The restricted prior fits and additional modifications discussed in this longer document are development analyses. Their numerical results describe those implementations. They do not evaluate the full hyperparameter-learning loop from the email.
+
+\sub{The question we can answer}
+Suppose one trial gives us 20 promising patient profiles. We want an interval in outcome units for each profile's conditional average treatment effect (CATE). B-SLIM estimates the effects jointly and already shrinks treatment coefficients. Mark proposes learning how common small and large \emph{profile effects} appear to be, then revising the intervals. A noisy large estimate may deserve an interval reaching back toward zero. A genuine large effect in a poorly represented group may suffer precisely the same shrinkage. Which intervals gain coverage, which lose it, and how wide are the resulting intervals?
+
+\sub{One reporting set, three interval constructions}
+Each simulated trial nominates the profiles once. For each nominated profile, report (1) its ordinary B-SLIM credible interval, (2) its credible interval after Mark's empirical-Bayes prior update, and (3) the endpoints of the existing two-sided tolerance band at that profile. Learn the prior across the prespecified profile population. Selection determines which intervals get reported and scored. The historical band retains its original whole-panel calculation.
+
+The false coverage-statement rate (FCR) is the expected fraction of reported intervals that miss their true CATEs. We compare that rate across repeated trials and record interval widths on the same profiles. With exactly 20 reports per trial, an FCR of .05 corresponds to one miss per trial on average. Individual trials can have more or fewer.
+
+\sub{What changed after the audit}
+The native replay shows a reason to care about selection: under a displaced treatment-effect step, ordinary B-SLIM intervals missed 62.9\% of all profiles and 93.8\% of the four selected ones. A second experiment with known Gaussian likelihoods isolates Mark's prior update. Fitting both the mixture weight and slab width made intervals shorter. In a fresh bank of 800 trials per truth it helped at exact zero, but missed 33.8\% of selected intervals' true effects at a weak positive truth versus 4.6\% under the original method. Rare strong beneficiaries also lost coverage. A grid of 100 profiles in that experiment represents only three fitted treatment coefficients.
+
+\textbf{Current direction for Mark and Jeroen.} Implement the iterative posterior-update, sampling and maximum-likelihood procedure from the email. Estimate the mixture proportions, nonzero component locations and component spreads for the chosen family. Record convergence and compare the resulting credible intervals with ordinary B-SLIM and the existing tolerance band on the same reported profiles.
+
+\newpage
+\head{1 \quad Evidence from the existing code and experiments}
+\sub{A replay on native joint draws}
+There are 16 matched seed pairs with aligned and displaced-step truths, 16 grid profiles per trial, 32 participants per arm at each profile, and 800 retained draws (two chains). Within each trial, select the four profiles with the largest original B-SLIM posterior mean. Compare 95\% equal-tailed intervals with the original exact two-sided rank band (95\% posterior assurance of at least 90\% content across \emph{all 16} profiles). Extract both sets of endpoints at those four profiles. Closed endpoints include the truth at equality.
+
+\begin{center}\begin{tabular}{@{}lrrrr@{}}
+\toprule & \multicolumn{2}{c}{Selected intervals missing truth} & \multicolumn{2}{c}{Mean interval width}\\
+& B-SLIM & Legacy band & B-SLIM & Legacy band\\\midrule
+Aligned interaction & 8/64 & 1/64 & 0.489 & 0.633\\
+Displaced step & 60/64 & 58/64 & 0.517 & 0.672\\\bottomrule
+\end{tabular}\end{center}
+Band minus B-SLIM missed fractions were $-10.94$ percentage points (paired Monte Carlo SE 4.55 points) and $-3.13$ points (SE 2.13 points). The band rescued seven and two selected misses respectively, introducing zero. There are 16 independent trial replications per truth.
+
+\sub{How much worse were the selected profiles?}
+In aligned trials, ordinary miss rates rose from 6.64\% across all 16 profiles to 12.50\% among the selected four (paired gap $+5.86$ points, SE 3.20). For the legacy band they rose from 0.39\% to 1.56\% ($+1.17$, SE 1.17). In displaced-step trials the corresponding changes were 62.89\% to 93.75\% for ordinary intervals ($+30.86$, SE 2.94) and 58.20\% to 90.63\% for the band ($+32.42$, SE 2.57). All 32 bands met their posterior panel-content target on the retained draws. Across all profiles the band rescued 16 and 12 misses respectively. The same trial supplies both denominators. This comparison describes the reported population's different mix of effects and information as well as selection on noisy estimates.
+
+\sub{Which older findings transfer}
+\begin{itemize}
+\item A separate Gaussian study found that meeting a whole-panel tolerance criterion could coexist with high false-selection rates. The current comparison scores interval misses at the profiles nominated by a common rule. This permits the historical band to retain its own statistical interpretation.
+\item In 1,083 ACTG participants, the full-data uniform lower tolerance band selected 152 profiles above the illustrative 25-cell cutoff. In the retrospective split with 428 discovery and 655 validation patients, the longer runs of both the equal- and priority-weighted bands selected zero among 646 supported validation profiles. These results use different fits and panels. ACTG can show reach and subgroup \emph{average} effects. The true profile effects needed to score FCR are unobserved.
+\end{itemize}
+
+\sub{Which B-SLIM fit generated what}
+The archived native run used pinned package 0.1.1.9005, commit \texttt{5ea43ee}, outcome standardization, a treatment interaction, unlinked half-Cauchy horseshoe sampling and an unregularized treatment intercept. The ACTG split used a fixed CD4 scale and no treatment interactions. The archive contains effect matrices and a grid. It lacks coefficient, forest and residual-variance draws for an exact native ordinate replay. Reconstruct contrasts by treatment-minus-control prediction or explicitly as $\alpha+z_j^\top\beta$ and verify agreement. Any regeneration uses one shared refit across methods and the appropriate original-scale prior.
+
+\newpage
+\head{2 \quad How to fit Mark's proposal}
+\textbf{Implementation history.} The working priors and direct composite optimization below document the restricted development variants. The corrected three-page plan specifies the full loop and the hyperparameters listed in Mark's email. Direct evidence maximization and an EM-like loop can agree for the same specified family and profile weighting. Changing the optimization algorithm alone establishes no performance improvement.
+\sub{What changes in the model}
+Let $T_j=\alpha+z_j^\top\beta$ be the profile effect, including enabled interactions; let $g_{0j}$ and $f_{0j}(\cdot\mid D)$ be its original induced marginal prior and posterior. Simulate the native coefficient and variance hierarchy, intercept, design transformations and outcome scaling to recover $g_{0j}$. Keep the conditional prior of every other unknown given $T_j=t$. The effective likelihood $L_j(t)=p_0(D\mid T_j=t)$ divided by the old evidence then equals $r_j(t)=f_{0j}(t\mid D)/g_{0j}(t)$. Each marginal uses the whole trial.
+
+\textbf{Working prior for our pilot.} Use $g_\eta=pN(0,s_0^2)+(1-p)N(0,s^2)$ in endpoint units. For unit-noise simulations set $s_0=.10$, $p\in[0,1]$ and $s\in[.25,4]$. The later two-component discussion motivates an exact-spike variant which replaces $N(0,s_0^2)$ by $\delta_0$. Compare $s_0=.05,.20$, a single fitted normal, and a fixed mixture with $p=.5,s=1$. Mark's email also describes a signed three-component family. As an asymmetric sensitivity use means $-1,0,1$ and SDs $.75,.10,.75$ with learned proportions. Fix the component shapes before the trial, then estimate only their proportions in the signed comparison. A positive-component probability can differ appreciably from $\Prb(T_j>\D\mid D)$.
+
+\sub{What gets optimized and what gets reported}
+For a component law $G$ calculate its relative evidence $B_j(G)=\int r_j(t)\,dG(t)$. For a continuous component, average $g(T_j)/g_{0j}(T_j)$ over original posterior draws. For an exact atom, $B_j(\delta_0)=r_j(0)$ if the ordinates are regular and the nuisance laws compatible. With fixed population shares $w_j$ summing to one, choose
+\[
+(\hat p,\hat s)=\arg\max_{p,s}\sum_jw_j\log\!\left[p B_j(G_0)+(1-p)B_j\{N(0,s^2)\}\right].
+\]
+Mark's email suggests iteratively estimating the hyperparameters from updated posterior draws. For the two-component pilot, our implementation optimizes this explicit working criterion. Replicate his update directly as a cross-check: sample a profile with probability $w_j$, draw a CATE from its current revised posterior, then fit the prior family to the pooled numerical draws. Compare the converged objective and interval endpoints to deterministic maximization on the same inputs. Increasing this numerical sample does not increase the trial information. Use a grid over $s$ and refine its maxima. Profile over $p$, including both boundaries; the criterion is concave in $p$ at fixed $s$. As a numerical cross-check the EM update at fixed $s$ is $p^{\rm new}=\sum_jw_j u_j$, where $u_j=pB_j(G_0)/[pB_j(G_0)+(1-p)B_j(G_s)]$. Recompute against the original posterior at each iteration. Save the objective surface, near ties and boundary fits. The slab scale is unidentified at $p=1$.
+
+\textbf{Intervals.} For a continuous mixture, normalize $g_{\hat\eta}(T_j^{(b)})/g_{0j}(T_j^{(b)})$ across draws within profile $j$; take the weighted quantiles. For the exact model assign probability $u_j$ to $T_j=0$ and distribute the remaining $1-u_j$ using the normalized slab weights. Use inverse-CDF quantiles and inclusive endpoints. Check posterior spike mass, frequency of $[0,0]$ intervals, and misses at small nonzero truths. Interval probability can exceed .95 at a jump. Mark also suggests comparing equal-tailed and highest-posterior-density intervals. Prespecify equal-tailed intervals for the primary comparison and assess shortest credible sets separately, allowing for disconnected sets in a multimodal posterior.
+
+\textbf{What the fitted fraction means.} The criterion is a weighted \emph{composite} of marginal log evidences. Shared coefficients link profiles from the same trial. Grid density is no measure of independent evidence. The fitted $p$ describes a working distribution across the target panel. Refit it in every simulation. Assess the estimated mass in $[-.10,.10]$ and above $\D$ against the known population masses in simulation. The weight $p$ alone equals neither quantity for overlapping continuous components. Resample \emph{patients within design strata} and refit B-SLIM and EB in a development subset to assess endpoint instability. For fixed pair designs resample pairs. This assesses sensitivity to the trial sample; a bootstrap distribution of estimated priors alone provides no calibrated posterior interval.
+
+\newpage
+\head{3 \quad Fair comparisons and definitions of error}
+Let $t_j$ be the true CATE, $w_j$ the population shares and $\D=1.2$ the synthetic high-benefit cutoff. A CATE is the difference in mean potential outcomes for a baseline profile.
+
+\sub{Score two-sided intervals on the same profiles}
+On the 100-profile primary panel, take $S$ to be the 20 largest original B-SLIM posterior means, with fixed ID order for ties. Selection here means nomination \emph{for interval reporting}. In each trial all methods use exactly this $S$. Also repeat with an abstaining clinical rule $S=\{j:\Prb_0(T_j>\D\mid D)\ge .90\}$ frozen across methods. The sparse classifier can supply a third prespecified selector. Define
+\[
+Q_S(I,t)=\frac{\sum_{j\in S}w_j\ind\{t_j\notin[l_j,u_j]\}}{\sum_{j\in S}w_j}.
+\]
+Use $Q=0$ for an empty $S$. With equal shares $\E_D Q$ at a fixed truth is the false coverage-statement rate (FCR). Report its weighted version separately, empty fraction, mean $Q$ given nonempty, and $\Prb_D(Q>.10)$. Show \emph{rescues} (old misses, new covers) and \emph{new misses} on the same pairs. Their weighted difference accounts for the change in $Q$. Report misses below and above the interval, plus rare-strong, weak and low-information strata.
+
+Compare ordinary equal-tailed B-SLIM (2.5th and 97.5th percentiles), the legacy two-sided tolerance band, the fixed mixture and the learned mixture. Report paired mean width and the 95\% interval score
+\[
+(u-l)+\tfrac{2}{.05}\big\{(l-t)_++(t-u)_+\big\},\qquad a_+=\max(a,0).
+\]
+On identical selections it penalizes both wide intervals and the size of their misses. An exact spike's narrower interval is attractive only if it retains adequate coverage.
+
+\sub{Distinguish error after selection from general undercoverage}
+Score the same intervals on all profiles as well as on $S$. For each method report the trial-paired gap $Q_S-Q_{\rm all}$ and the EB minus ordinary difference in that gap. With equal shares $Q_{\rm all}$ is the expected error of a uniformly random, outcome-independent set of 20, conditional on that trial. It adds no independent replications. Stratify by true effect and precision to see who enters $S$. Keep separate (i) population shares used to learn the prior, (ii) equal votes for the reported intervals in count FCR, and (iii) the population-weighted missed fraction among those reports. In the rare-stratum simulation these answer materially different questions. The archived band uses count-based content on its full panel.
+
+\sub{What a 95\% statement means}
+Ordinary 95\% intervals give at most 5\% expected noncoverage on the data-selected set under their original posterior. Conditional on the data, the selected set is known, so its expected missed fraction is the average of the selected marginal miss probabilities. No independence is needed for that calculation. It supplies no 95\% upper bound on the \emph{realized} missed fraction. Plug-in EB treats the fitted mixture as known. Each revised marginal can assign .95 probability to its interval by construction. Checking those masses cannot establish calibration across trials. The profile-wise revisions generally have no common posterior compatible with the B-SLIM surface. A tolerance bound protects a proportion of a specified population with a specified assurance. Fixed-truth FCR averages misses over new trials. Report the native claims beside the measured operating characteristics. A common numerical label on different intervals settles none of these comparisons.
+
+\newpage
+\head{Audit I \quad When can learning the prior fail?}
+\sub{A hundred profiles can share one uncertain contrast}
+Consider one measurement $Y\sim N(t,1)$ of a common treatment effect. All 100 reported or candidate profiles have this same CATE. Any 20 can be selected. Every term in the weighted composite criterion is the same, so the fit has one measurement's worth of information. Replicating the profiles and normalizing their weights leaves the maximizer unchanged.
+
+Take $G_0=N(0,.1^2)$ and $G_1=N(0,1)$ and estimate the weight $p$ with the slab scale fixed. The evidences for $Y$ are the $N(0,v_0)$ and $N(0,v_1)$ densities, with $v_0=1.01$ and $v_1=2$. The mixture evidence is affine in $p$. It is maximized at $p=1$ whenever
+\[
+ |Y|<b,\qquad b=\sqrt{\frac{\log(v_1/v_0)}{1/v_0-1/v_1}}=1.18068.
+\]
+On this event the fitted posterior of $t$ is $N(aY,a)$, $a=.01/1.01$. Its 97.5th percentile is at most $.20672$. If the true effect is $.25$, every interval misses whenever $|Y|<b$, an event of probability $.74773$. Thus fixed-truth FCR in this example is \emph{at least} 74.77\%. The analogous exact-spike calculation at $t=.10$ gives a lower bound of 75.86\%. These are analytic results for a deliberately weak single-contrast design. They establish a failure mechanism even with an exactly computed likelihood and a continuous null component.
+
+\sub{What this changes for a trial}
+\begin{itemize}
+\item \textbf{Check the amount of information.} For a linear surface $T=H\beta$, the rank of its joint covariance is bounded by the number of treatment coefficients. Report $\mathrm{rank}(H)$, enrollment, arm counts at rare modifiers, and the posterior SDs of reported contrasts. Two designs of the same rank can give very different uncertainty in a rare stratum. Repeat at changed enrollment with the panel fixed, then at changed panel resolution with the data fixed.
+\item \textbf{Separate the choices inside the prior.} Compare a fixed mixture, learning only its weight, and learning weight and scale together. For a clinical application elicit a negligible effect magnitude $b$ and a broad plausible magnitude $B$ on the endpoint scale before fitting. One transparent choice assigns 95\% of each centered normal to $[-b,b]$ or $[-B,B]$, giving SDs $b/1.96$ and $B/1.96$. The synthetic choices are examples. Include a signed mixture because real effects can cluster away from zero. As an exploratory regularization, fix the slab SD at one synthetic outcome unit and restrict $p\le .8$. The floor of .2 reserves a broad component. It is a numerical design choice, not a claim that 20\% of patients benefit.
+\item \textbf{Examine what the data support.} Report boundary frequencies, including $p=1$, variation of fitted distributions across patient resamples, and the corresponding endpoint movement. A stable endpoint with an unstable component weight can still be informative. A converged, finite boundary optimum counts as a statistical outcome, even if it produces a damaging interval.
+\end{itemize}
+
+\sub{Where the analogy with ShrinkSeq ends}
+Section 3.1 of the supplied article derives its pooling identity from replicated feature datasets; section 3.2 gives a prior-ratio update for one marginal. B-SLIM supplies many contrasts of one fitted surface. The single-profile update can be correct while learning a common shape across those profiles remains unreliable. That distinction is what the next experiment tests.
+
+\newpage
+\head{Audit II \quad A paired test with known effects}
+\sub{A reference model in which the update can be checked directly}
+Generate a treated--control pair at each of 100 distinct profiles. The Gaussian difference has variance 2. The true surface is $t=\beta_0+\beta_1x+\beta_2C$, with 95 common profiles and 5 in the rare stratum $C=1$. The original coefficient prior is $N(0,4I_3)$. Select the 20 largest original posterior means in each trial. Every method reports equal-tailed 95\% intervals for that same set. Profile replacement was checked against independent multivariate Gaussian refits to within $1.3\times10^{-13}$ in the first two seed banks. This is a Gaussian reference experiment with a known likelihood. The native B-SLIM and historical tolerance results are on page 2.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule & \multicolumn{4}{c}{Selected FCR (\%), independent replication}\\
+Interval construction & Exact zero & Weak $.22$ & Smooth positive & Rare strong\\\midrule
+Original Gaussian & 4.6 & 4.6 & 4.2 & 4.3\\
+Fixed $p=.5$, $s=1$ & 0.8 & 1.3 & 5.1 & 5.8\\
+Estimate $p,s$ & 1.4 & 33.8 & 7.9 & 23.5\\
+Estimate $p$, fix $s=1$ & 1.1 & 37.2 & 5.2 & 20.9\\
+Estimate $p\le .8$, fix $s=1$ & 1.1 & 5.7 & 5.2 & 8.7\\
+Signed mixture, fixed shapes & 1.3 & 38.4 & 3.6 & 17.3\\\bottomrule
+\end{tabular}\end{center}
+
+Each column is 800 trials; common noise across truths and methods. The development seed was 710203, the independent replication seed 711409. The first bank helped motivate ablations. The smooth and rare truths are $.85+.6x$ and $.05+.15x+1.7C$. Signed component means are $(-1,0,1)$, SDs $(.75,.1,.75)$, and weights are fitted. These results test those specific shapes.
+
+\textbf{The apparent improvement depends on the truth.} In the development trials, unrestricted EB reduced selected FCR by 4.04 percentage points at exact zero (paired SE .59), but increased it by 24.68 at $.22$ (SE 1.68) and 16.95 under rare strong benefit (SE .76). In the independent weak-effect replication, fixing the scale and reserving broad mass reduced mean width from 1.109 to .782 relative to the original interval. Its excess FCR was 1.14 points (SE .65). Under rare strong benefit, width fell from 1.338 to .973 but excess FCR was 4.40 points (SE .60). Among \emph{selected rare profiles}, the missed fractions were 3.65\% (original), 72.52\% (unrestricted) and 26.19\% (reserved broad mass). The latter improved substantially over the unrestricted fit and still failed the rare-effect comparison. The additional signed fit also missed 47.12\% of those selected rare effects.
+
+\textbf{Interpretation.} An unrestricted weight can put too much mass near zero even with the slab width fixed. The signed family can fit a smooth positive population better while still giving weak protection to rare effects. Comparing a fixed mixture with learned alternatives shows what learning contributes beyond regularization already present in a prior.
+
+\newpage
+\head{Audit III \quad A practical revision and its limits}
+\sub{Protect an underrepresented, prespecified stratum}
+Sparse covariate strata are an identifiable challenge before observing the outcomes. We tested one optional reporting rule. Estimate the capped weight with slab SD fixed at 1 using the full panel. Give the ordinary interval to profiles whose prespecified binary stratum has fewer than ten observed treatment--control pairs. Use the updated interval elsewhere. The same frozen top 20 receive reports in every comparison. The threshold of ten is a design choice for this paired experiment. Mark's proposal remains the unmodified empirical-Bayes update, and both results are reported.
+
+The rule was specified after inspecting the first two Gaussian banks and run on a third noise seed (711781, 800 trials per truth). The common and rare strata have 95 and 5 pairs respectively. The treatment effect plays no role in assigning a profile to the fallback. In a native trial, strata and a minimum per-arm support rule must be chosen from trial design and clinical knowledge before examining outcomes.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule & \multicolumn{2}{c}{Selected FCR (\%)} & \multicolumn{2}{c}{Mean selected width}\\
+Truth & Original & With fallback & Original & With fallback\\\midrule
+Exact zero & 3.81 & 0.94 & 1.115 & .720\\
+Weak $.22$ & 3.75 & 5.58 & 1.115 & .891\\
+Smooth positive & 3.97 & 5.18 & 1.070 & 1.048\\
+Rare strong & 3.81 & 2.84 & 1.335 & 1.041\\\bottomrule
+\end{tabular}\end{center}
+For rare benefit, the difference in FCR was $-.97$ percentage points (paired SE .51). Ordinary intervals were used for 24.44\% of selected profiles although the rare stratum was only 5\% of the panel. Protection in that stratum follows by construction. For weak positive effects, FCR increased by 1.83 points (SE .67); for smooth positive effects it increased by 1.21 points (SE .46). Both point estimates exceed the proposed one-point excess-risk margin. A count rule for a known rare biomarker cannot protect a subgroup that has not been defined in advance. Keep this option in pilot development.
+
+\sub{Two implementation checks before scaling the native study}
+\begin{enumerate}
+\item \textbf{Give EB a favorable setting.} Generate independent randomized strata whose CATEs are drawn from the stated signed prior. Compare intervals obtained with the true mixing parameters, parameters learned from those strata, and parameters learned when the same number of profiles is evaluated on a low-rank shared surface. Only the first setting gives an oracle with a genuinely known joint generating prior. Check the nominal prior-averaged FCR there, allowing Monte Carlo uncertainty.
+\item \textbf{Separate the effect of estimating the prior on the same data.} In the Gaussian and small native pilot, generate independent trials A and B at the same fixed truth, target and enrollment. Select on B, freeze those reports and their original B likelihoods. Apply a fixed prior, the prior learned on A, and the prior learned on B to those same B likelihoods. Compare endpoint shifts, width and misses. The independent trial is a diagnostic with extra information. Leaving one grid location out would reuse almost the entire trial.
+\end{enumerate}
+
+\newpage
+\head{4 \quad Trials designed to expose failure}
+\sub{Generate once per replication and pair the methods}
+Generate $A\sim\mathrm{Bernoulli}(.5)$ independently of baseline covariates, $Y=.4x_1-.3x_2+(A-.5)t(X)+e$, $e\sim N(0,1)$, and $x_1\sim U[-1,1]$. With probability .8 take $x_2=x_1+N(0,.1^2)$ clipped to $[-1,1]$; otherwise draw an independent uniform. Evaluate on the fixed $10\times10$ grid of equally spaced nodes in $[-1,1]$, with shares $.01$. Off-diagonal profiles have less support. Within a trial share observations, profiles, original B-SLIM draws and the reporting set. Fit the working prior on the whole target panel with prespecified population shares. Use $n=400$ primary and $n=800$ sensitivity. Log both population mass and the number of distinct reports; equal numbers of grid rows in two strata can represent very different numbers of patients.
+
+\begin{tabularx}{\linewidth}{@{}p{.22\linewidth}Y@{}}
+\toprule Truth panel & Purpose and definition\\\midrule
+Aligned continuous & $t=b_0+.45x_1+.35x_2$ for $b_0=.6,1$. A favorable model for B-SLIM with variable information for selected profiles. Add $b_0=.3$ for a no-high-benefit control.\\
+Exact and approximate null & Constant $t=0,.05,.15,.22,.25$ to cross the central component's 95\% prior range. An exact spike can give perfect coverage at zero and miss at $.05$. Include $t=\D-.05,\D,\D+.05$ to separate shrinkage toward zero from threshold crossing. Equality fails the strict benefit test.\\
+Rare benefit & Observed $C\sim\mathrm{Bernoulli}(.05)$ independent of $x$. Use $t=1.8C$ or $.05+1.75C$. Include $C$ in the treatment basis. Cross the 100-profile target with $C$ and split each weight $.95/.05$ across the strata. Report top 20 distinct profiles and a top-20\%-of-target-mass rule. The latter fractionally includes the cutoff tie.\\
+Rare harm among otherwise promising profiles & Same $C$ and weighted target. Set $t=1+.45x_1+.35x_2-2C$. Report the number of nominated harmful profiles, their interval misses and widths, and the population mass they represent.\\
+Displaced step & Repeat the historical aligned $1+1.5x_1+2x_1x_3$ and displaced $1+1.5x_1+2.5\ind\{x_1>0,x_3>0\}$ in the archived design. In a diagnosis run give both fits the true indicator as an additional basis function to distinguish structural bias from interval construction.\\\bottomrule
+\end{tabularx}
+
+\textbf{Stress checks.} Repeat aligned $b_0=1$ with 18 independent uniform noise covariates, then separately with error SD $.6+.8\ind\{x_1>0\}$. Use fixed target noise covariates from an independent seed. Include a coherent prior-predictive check drawing parameters under the original model; display this separately from fixed-truth results. In a correctly specified Gaussian design, select 20 on a discovery half. On that identical set, use the independent second half for ordinary, EB and valid regression intervals. This separates selection from estimation at equal total enrollment; show it separately from the full-data study.
+
+\textbf{Negative controls.} Replacing a prior by itself must leave every endpoint unchanged. Duplicating a target profile and splitting its population weight must preserve the EB objective and the interval for that profile. Deduplicate before counting the top 20 profiles. Change enrollment independently of grid resolution. Use the specified finite grid for simulations and an outcome-blind common-support rule for clinical analyses; report excluded mass. Report misses among rare and poorly supported profiles. A smaller average FCR can mask increased misses among genuine high beneficiaries.
+
+\newpage
+\head{5 \quad Numerical validation and statistical precision}
+\sub{Native implementation}
+Freeze seeds, package version, shared forest settings, trial design, contrasts and fallback rules. In prospective fits use fixed outcome units, a recorded covariate transformation, unlinked \fn{hc-hs}, no adaptive coding, main treatment modifiers and the designated $C$ where present. Match historical sampler options only for the historical replay. Store chain IDs, treatment coefficients, residual variances, prognostic draws and prior-bank metadata. Compare $Y(1)-Y(0)$ predictions with the explicit per-draw contrast on the endpoint scale.
+
+\textbf{One engine for both spikes.} The pinned native sampler has a proper unshrunk $N(0,10^2)$ intercept on its fit scale. It smooths the induced prior density of the \emph{whole} CATE even when a horseshoe slope density diverges at zero. For $T_j=\alpha+z_j^\top\beta$, evaluate $g_{0j}(t)$ by averaging the conditional prior density of $\alpha$ at $t-z_j^\top\beta$. Do the same with the intercept's conditional posterior density given the remaining parameters and $D$ to get $f_{0j}(t\mid D)$. Transform both to the same original units. Use their ratio at zero for an exact atom and quadrature against the component density for a continuous spike/slab. Compare quadrature to importance weights, refine grids and extend tails. A constrained fit must inherit the nuisance law conditional on $T_j=0$, including the prior density of the implied intercept. Counting old draws equal to zero gives no such evidence.
+
+\textbf{Native calculation checked.} In one native randomized synthetic trial with 96 patients, two modifiers and two 4,000-draw chains, we replaced the prior at $x=0$ with $.6N(0,.1^2)+.4N(0,1)$. Direct draw weights gave $[-.122,.504]$; integration over the conditional intercept law gave $[-.129,.503]$. Largest endpoint difference was .007 outcome units and log-evidence estimates differed by .011. Both use the same chains. This checks a fixed prior at one native profile. The learned prior across native profiles and its repeated-trial FCR remain untested.
+
+\textbf{Gates before confirmation.} In representative tractable models require $|\Delta\log B|<.05$ and quantile differences $\le.01$ synthetic outcome units against independent references (compare one-sided CDF limits at jumps). For native exact atoms also compare independent prior banks, posterior chains and a compatible constrained calculation on prespecified low-, medium- and high-information profiles. Start with four dispersed chains per bank and 1,000 retained draws per chain after warm-up. Double up to 8,000 per chain. Require rank $\widehat R<1.01$ and bulk/tail ESS $>400$ for monitored contrasts. Flag Pareto $\hat k>.7$ or weight ESS $<400$ and fall back to checked quadrature if stable. Persistent EB failure triggers ordinary B-SLIM intervals; count fallback and show successful-only results secondarily. If the shared baseline fit fails, record a trial-wide failure and report sensitivity bounds for missing trial outcomes.
+
+\sub{How many trials and how to compare them}
+Use 50 native development trials per primary cell to estimate computational cost and trial-level variability for \emph{each} gate. Include absolute FCR, paired differences, width ratios and rare-stratum risks. If all profiles move together, individual trial FCR can have SD $\sqrt{.05(.95)}$ at a mean of .05 even when the paired difference varies little. For one-sided, multiplicity-adjusted clearance with 80\% power, a planning approximation is $R\ge[(z_{1-.05/K}+z_{.80})s/d]^2$, using trial SD $s$, predeclared slack $d$ and $K$ one-sided contrasts. For ratios use trial influence values and check sparse denominators. Target paired MCSE $\le .005$ and plan 1,000--4,000 confirmation trials per primary cell. If this cannot resolve a guard, mark it inconclusive or secure resources before examining confirmation.
+
+Use whole-trial paired resampling for means, differences and ratios. Use exact binomial bounds only for binary trial events. Prelist both success routes and all cells for simultaneous one-sided Bonferroni bounds. Descriptive results retain ordinary paired intervals.
+
+\newpage
+\head{6 \quad Decisions and first deliverables}
+\sub{What would justify changing practice?}
+For native confirmation use the aligned truths $b_0=.6,1$, weak $.05$ and $.22$, rare exact benefit, and the rare-harm reversal at $n=400$. Retain exact zero as a control. The $.22$ cell was added in response to the Gaussian diagnostic. Freeze one candidate and all six cells before running native confirmation; label pilot-rejected variants as such. Report the raw email/drawing-inspired fits and all historical comparators on development data. Define the width ratio as the ratio of mean trial widths over identical reporting sets. The risk margins below are proposed in absolute proportions.
+\begin{itemize}
+\item \textbf{Selected intervals.} Require upper bounds on count FCR $\le .06$, excess FCR over B-SLIM $\le .01$, and numerical failure $\le .05$ in all six cells. Distinguish computational failure from a prespecified support-based return to ordinary intervals. Record both. In aligned $.6$ also require either an FCR improvement of at least .01 with width ratio $\le 1.05$, or a width ratio $\le .95$, using the appropriate one-sided bounds. In rare benefit, require the upper bound on excess miss risk for selected true-high profiles to be $\le .03$ using pooled counts and trial-cluster uncertainty. For the reversal, bound the probability per trial of any newly missed selected harmful effect at .03. Also report miss risk conditional on such profiles being nominated, its denominator, and the all-rare risk. A zero denominator permits no conditional claim.
+\item \textbf{Efficiency at matched error.} As secondary evidence for the ordinary and empirical-Bayes credible intervals, learn nominal levels on independent development trials from a frozen grid (central levels $.90,.925,.95,.975,.99$). For each method choose a \emph{single} nominal level meeting .05 empirical FCR in every named native development cell, choosing the narrowest feasible level; if none qualify, flag unattained. Apply that one level across all confirmation cells, including withheld stresses. A level chosen separately with knowledge of each true scenario is an oracle. Compare lengths and attained FCR on new trials. Score the historical band at its original assurance and content settings.
+\end{itemize}
+
+\textbf{What does the existing tolerance band add to the comparison?} On the identical selected set, require an upper bound on EB minus legacy FCR of at most .01 and an upper width ratio at most .95 in aligned $.6$, together with the rare-effect guards above. This separate claim concerns efficiency against the historical band and does not decide the primary comparison against ordinary intervals. Include any confirmatory claims in the multiplicity family. A favorable result supports the profile-interval use case. The band's original assurance applies to its stated whole-panel content.
+
+\sub{Execution order}
+\begin{enumerate}
+\item Reproduce the archived table and analytic checks from the companion scripts. Implement continuous-component evidence and an independently checked denominator before a large simulation.
+\item Run the fixed, free, weight-only and signed priors on identical small native fits. Only lock a candidate for native confirmation if the small pilot is sufficiently stable to justify its cost and no material rare-stratum harm is apparent. Record which weak effects were missed as well as which extremes were rescued. Unlock the exact atom only after its numeric checks pass.
+\item Record the candidate, support rule if used, multiplicity family, safety margins, seeds and computing budget in a dated simulation registry; then run new confirmation trials. Publish FCR and width for all three constructions on the identical reporting set. Break down rescues and new misses by truth, particularly weak effects and rare large effects. If the learned prior brings no reproducible gain, retain ordinary B-SLIM for interval reporting.
+\item For an ACTG illustration, use the historical randomized arms, CD4 change and 25-cell cutoff. Use the historically specified discovery rule and freeze the profiles before comparing their intervals. Show endpoints under each method in CD4 units and identify which profiles' intervals change most. Report the empty set if none qualify. ACTG illustrates clinical reports. Truth-known simulations assess their FCR.
+\end{enumerate}
+
+\newpage
+\head{Technical notes and source trail}
+\sub{How to handle the coefficient-level drawing}
+The meeting drawing proposes a projected normal slab with variance $s^2 k_j$. For an isotropic coefficient slab on fixed features, $k_j=\|z_j\|^2$ with a leading 1 if the intercept belongs to that slab. A separate intercept prior changes the formula. Add a projected-scale sensitivity using a standardized design. State exactly which coefficients switch off and what happens to the treatment intercept. Covariate relevance can enter via coefficient scales, e.g.\ $k_j=z_j^\top V z_j$ for a specified covariance shape $V$. Treat outcome-learned $V$ as fitted in every trial. Compare to the common-width working prior on the same effect scale.
+
+One shared spike on the whole coefficient block means all its coefficients switch together. At fixed slab scale the trial's evidence is $pM_0+(1-p)M_s$. Maximizing it gives an endpoint or a tie. This cannot estimate a stable interior patient null fraction from one global switch. The empirical-Bayes profile-composite objective on page 3 averages logs across target profiles and can have an interior optimum. It changes an individual marginal at a time and carries no independently learned patient-specific switches. These two versions of spike-and-slab deserve separate labels and separate evidence calculations.
+
+\sub{Project material used}
+\begin{itemize}
+\item Mark's email to Jeroen and Yusuf; the follow-up two-component drawing and tutoring discussion; the 1 December plan in \fn{research/sechidis-two-methods-proposal/fcr-method.tex} and \fn{proposal.tex}. An in-person conversation can add choices beyond this written record.
+\item \href{https://github.com/HYHBalci/bcf-linear/issues/4}{B-SLIM issue 4} records the original clinical question. The sibling repository contains the generator \fn{research-proposals/issue-4/hillclimb/checks/round1.R} and its RDS. The replay calls the literal rank-band function in \fn{R/subgroup/bands.R}. The separate \fn{R/forGiorgio.R} uses a grid. Pathway experiments and ACTG scripts are in \fn{research/sechidis-three-paths}.
+\item Pinned native source \fn{src/horseshoe_samplers.cpp} and \fn{R/bcf_linear_probit.R}. The latter exposes prognostic and treatment draws for the exact ordinate check. The companion \fn{replay_native_intervals.R} uses the sibling archive, \fn{native_intercept_check.R} reproduces the one-profile native calculation, \fn{verify_evidence.py} checks the rank-one example using standard Python, and \fn{audit_profile_evidence.py} runs the Gaussian experiment with NumPy. The source archive includes the numerical outputs.
+\end{itemize}
+
+\sub{Primary literature and its scope}
+\begin{itemize}
+\item \href{https://doi.org/10.1093/biostatistics/kxs031}{van de Wiel et al., ShrinkSeq}. Empirical-Bayes mixture learning in high-dimensional molecular data provides the precedent for Mark's updating strategy. The supplied article's sections 3.1--3.2 give the replicated-feature argument and the one-marginal update.
+\item \href{https://doi.org/10.1198/016214504000001907}{Benjamini \& Yekutieli, selected confidence intervals} and \href{https://academic.oup.com/jrsssb/article/74/5/871/7075306}{Zhao \& Hwang, empirical Bayes FCR intervals}. Both precede this application; their guarantees depend on the model and selection procedure. We claim no new general FCR theorem.
+\item \href{https://doi.org/10.1002/sim.70745}{Müller et al., exceptional responders}. The common clinical task is the level set above a prespecified effect threshold. This is one application where a research team may nominate profiles and then ask for intervals for their effects.
+\item \href{https://doi.org/10.3982/ECTA18597}{Armstrong, Kolesár \& Plagborg-Møller, robust empirical Bayes confidence intervals}. Their average-coverage analysis under stated moment and dependence conditions motivates reporting the whole-panel comparison. The data-selected panel here needs its own evaluation.
+\item \href{https://doi.org/10.1002/sim.8086}{Morris, White \& Crowther, simulation study design} informs the paired estimands and Monte Carlo uncertainty. \href{https://jmlr.org/papers/v25/19-556.html}{Vehtari et al., Pareto-smoothed importance sampling} informs numerical stability diagnostics.
+\end{itemize}
+\end{document}

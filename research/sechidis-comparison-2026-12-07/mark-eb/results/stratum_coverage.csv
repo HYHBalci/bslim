@@ -1,0 +1,17 @@
+scenario,stratum,method,trials_with_selected_stratum,selected,covered,coverage,coverage_low,coverage_high
+weak005,weak_nonzero,ordinary,50,1000,955,0.955,0.903,0.994
+weak005,weak_nonzero,continuous,50,1000,415,0.415,0.281,0.552
+weak005,weak_nonzero,exact_zero,50,1000,340,0.34,0.22,0.48
+weak005,weak_nonzero,tolerance,50,1000,999,0.999,0.997,1.0
+weak022,weak_nonzero,ordinary,50,1000,981,0.981,0.949,1.0
+weak022,weak_nonzero,continuous,50,1000,440,0.44,0.3,0.58
+weak022,weak_nonzero,exact_zero,50,1000,440,0.44,0.3,0.58
+weak022,weak_nonzero,tolerance,50,1000,1000,1.0,1.0,1.0
+rarebenefit,rare,ordinary,50,1000,963,0.963,0.906,1.0
+rarebenefit,rare,continuous,50,1000,239,0.239,0.12,0.359
+rarebenefit,rare,exact_zero,50,1000,185,0.185,0.088,0.294
+rarebenefit,rare,tolerance,50,1000,1000,1.0,1.0,1.0
+zero,exact_zero,ordinary,50,1000,982,0.982,0.954,1.0
+zero,exact_zero,continuous,50,1000,440,0.44,0.3,0.58
+zero,exact_zero,exact_zero,50,1000,460,0.46,0.32,0.6
+zero,exact_zero,tolerance,50,1000,1000,1.0,1.0,1.0

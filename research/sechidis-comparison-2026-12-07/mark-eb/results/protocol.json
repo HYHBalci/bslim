@@ -1,0 +1,66 @@
+{
+  "protocol": 1,
+  "fresh_ids": [
+    7001,
+    7350
+  ],
+  "trials_per_scenario": 50,
+  "participants": 400,
+  "reports": 20,
+  "dgp_seed": "20612000 + id",
+  "chain_seed": "31100000 + 10 * id + chain",
+  "eb_seed": "5150000 + id",
+  "method_order": [
+    "ordinary",
+    "continuous",
+    "exact_zero",
+    "tolerance"
+  ],
+  "sd_bounds": [
+    0.025,
+    4.0
+  ],
+  "nonzero_mean_magnitude_bounds": [
+    0.01,
+    4.0
+  ],
+  "logit_limit": 18,
+  "draws_per_participant": 64,
+  "grid_step": 0.008,
+  "log_sd_bin_step": 0.035,
+  "maximum_iterations": 240,
+  "window_updates": 5,
+  "prior_cdf_window_tolerance": 0.002,
+  "mean_log_evidence_window_tolerance": 0.0001,
+  "bootstrap_resamples": 20000,
+  "refinement_ids": [
+    7001,
+    7002,
+    7003,
+    7004,
+    7005,
+    7006,
+    7007
+  ],
+  "refinement_draws_per_participant": 256,
+  "refinement_grid_step": 0.004,
+  "bslim_pin": "5ea43eeffcbd8efc387eb485b71f88f854be5e59",
+  "bslim_version": "0.1.1.9005",
+  "runtime": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "R": "4.4.3"
+  },
+  "sha256": {
+    "research/sechidis-comparison-2026-12-07/native-pilot/fit_trials.R": "49e2f707fe45c880ba85caae0e80d3a507dab02fa65b8e80c63168f899374dd1",
+    "research/sechidis-comparison-2026-12-07/native-pilot/score_trials.py": "b2739c9d597cf326a0d6754c622507a927a7965cf037b95b2f72f7b823762c2d",
+    "research/sechidis-comparison-2026-12-07/mark-eb/mixture_update.py": "81db46460c8a6d19bda6acfa32b89bf627a082735bfe215d9517e818039b6c8f",
+    "research/sechidis-comparison-2026-12-07/mark-eb/native_eb.py": "da5afe493f39d4b62fdd380bd56a96aa12277395d5fa4074d4f9f1babd667090",
+    "research/sechidis-comparison-2026-12-07/mark-eb/run_study.py": "76adae8b9e03449b81b9755e8fa24702ee778bb88b24b55d9ee83ce6026496d7",
+    "research/sechidis-comparison-2026-12-07/mark-eb/summarize.py": "6b3ea377dc8145d130d388008a86435922c1a00994073d116b7f5c7657df052b",
+    "research/sechidis-comparison-2026-12-07/mark-eb/verify_update.py": "788dbace05c8cac02a3e0a48bc0f1fee197375d00e7d1abee0fa6779afe01e5f",
+    "../bcf-linear/R/subgroup/bands.R": "8fe4b1a0f906289390d9196ef039d141efc26dde96a9d171211cdfe63e314063",
+    "../bcf-linear/research-proposals/issue-4/boundary-precision/q-audit/high-dimensional/cate-projection/hillclimb/native/engine.R": "e97655f179225ea874f24d48a63035ec3f1fd67ec30b3433cb6682baf43bf080"
+  }
+}
