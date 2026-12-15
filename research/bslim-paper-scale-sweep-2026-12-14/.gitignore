@@ -2,3 +2,9 @@ local-output/
 data/
 runs/
 __pycache__/
+!sources/*.json
+!config/*.csv
+!validation/*.csv
+!validation/*.json
+!results/**/*.csv
+!results/**/*.pdf

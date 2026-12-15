@@ -2,7 +2,7 @@
 
 Date: 14 December 2026
 
-Status: planning only. No revised simulations have been launched.
+Status: source audit, interaction-enabled C++ scale kernel (`0.000e+00` exact replay & algebraic oracle validation), pre-fit induced-prior check, and a **50-replicate/cell concentrated study** (150 paired datasets / 450 fits across 3 $\mu_{\text{nonlin}}$ scenarios at $a \in \{0.5, 1, 8\}$) are **complete** — see [results/concentrated150_final/README.md](results/concentrated150_final/README.md). Remaining 5 cells and scales $a \in \{2, 4\}$ of the full 350-dataset plan are pending.
 
 Tracking issue: [bcf-linear #6](https://github.com/HYHBalci/bcf-linear/issues/6).
 

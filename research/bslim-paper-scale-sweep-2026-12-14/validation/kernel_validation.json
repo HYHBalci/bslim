@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "timestamp": "2026-12-14T11:27:50+0100",
+  "bslim_version": "0.1.1.9005",
+  "kernel_md5": "ac5f2119583178ec541697a739c8be34",
+  "interaction_pairs_count": 14,
+  "scale_1_replay": {
+    "max_abs_coef_diff": 0,
+    "max_abs_tau_diff": 0,
+    "max_abs_sigma2_diff": 0,
+    "max_abs_tau_local_diff": 0
+  },
+  "predict_reconstruction_diff": 1.7764e-15,
+  "oracle_checks": {
+    "am0.5_ai0.5": {
+      "a_main": 0.5,
+      "a_int": 0.5,
+      "max_abs_coef_diff": 0,
+      "max_abs_tau_diff": 0,
+      "max_abs_sigma2_diff": 0,
+      "max_abs_tau_glob_diff": 0,
+      "max_abs_tau_local_diff": 0,
+      "min_tau_local": 0.0108
+    },
+    "am8_ai8": {
+      "a_main": 8,
+      "a_int": 8,
+      "max_abs_coef_diff": 0,
+      "max_abs_tau_diff": 0,
+      "max_abs_sigma2_diff": 0,
+      "max_abs_tau_glob_diff": 0,
+      "max_abs_tau_local_diff": 0,
+      "min_tau_local": 0.026
+    },
+    "am0.5_ai4": {
+      "a_main": 0.5,
+      "a_int": 4,
+      "max_abs_coef_diff": 0,
+      "max_abs_tau_diff": 0,
+      "max_abs_sigma2_diff": 0,
+      "max_abs_tau_glob_diff": 0,
+      "max_abs_tau_local_diff": 0,
+      "min_tau_local": 0.0151
+    }
+  }
+}

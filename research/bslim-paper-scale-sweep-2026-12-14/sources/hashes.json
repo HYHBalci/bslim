@@ -1,0 +1,67 @@
+{
+  "bslim_horseshoe_samplers_old": {
+    "path": "src\\horseshoe_samplers_old.cpp",
+    "sha256": "35634a6b4a20273ae2272d26d10f2b80e58c7ace09b42da17054bb144bc16828",
+    "bytes": 54132
+  },
+  "bslim_bcf_linear_probit": {
+    "path": "R\\bcf_linear_probit.R",
+    "sha256": "750a54a0920e45928d734deee9c32ae52e59e9561b3df240a3d8f447cc0804cd",
+    "bytes": 111157
+  },
+  "bslim_DESCRIPTION": {
+    "path": "DESCRIPTION",
+    "sha256": "86670220bc9e8eed6b467769dde79e826c70bdb8412e8a066e2925ceac838d31",
+    "bytes": 3560
+  },
+  "manuscript_8_3_8": {
+    "path": "..\\bcf-linear\\submission\\statistics-in-medicine-2026-11-05\\manuscript\\methodology-8.3.8.tex",
+    "sha256": "f22dcbd39f49f1e3ab40364237d504c583c4e573aa33a32da10a57cff4460427",
+    "bytes": 73052
+  },
+  "supplement_8_3_8": {
+    "path": "..\\bcf-linear\\submission\\statistics-in-medicine-2026-11-05\\manuscript\\methodology-8.3.8-supplement.tex",
+    "sha256": "5b1ff5601103c3ebb940d0a3ae9105ce1baed72322e09bf12a16e463cf769690",
+    "bytes": 32849
+  },
+  "paper_8_3_5_main_R": {
+    "path": "..\\bcf-linear\\submission\\paper-8.3.5\\simulations\\R\\main.R",
+    "sha256": "f5c83e9265997f1d69ae31d19b5779b8d2207b60ff209f1508180191333bb715",
+    "bytes": 1533
+  },
+  "paper_8_3_5_common_R": {
+    "path": "..\\bcf-linear\\submission\\paper-8.3.5\\simulations\\R\\common.R",
+    "sha256": "34369bfc47788d7e1fbc129010d2b15711515de2cd896ce17a82a75c4cc882e9",
+    "bytes": 18087
+  },
+  "paper_8_3_5_dgp_R": {
+    "path": "..\\bcf-linear\\submission\\paper-8.3.5\\simulations\\R\\data_generator.R",
+    "sha256": "483f8caccd7ed62785de11fd6b08f0051d2e56f236be2b375cd9c4a479b2a912",
+    "bytes": 1500
+  },
+  "study_dgp_R": {
+    "path": "research\\bslim-paper-scale-sweep-2026-12-14\\src\\dgp_and_propensity.R",
+    "sha256": "e53adc1989508397af52ce81e76fc94b6518ffd1f7cc665feaf85a5197b47927",
+    "bytes": 7176
+  },
+  "study_kernel_builder_R": {
+    "path": "research\\bslim-paper-scale-sweep-2026-12-14\\src\\build_interaction_scale_kernel.R",
+    "sha256": "bd59fad4fe2c2d975cb161c1ca5df6f4faaec3c99637b8e91adba86ac46cd996",
+    "bytes": 4686
+  },
+  "study_fit_worker_R": {
+    "path": "research\\bslim-paper-scale-sweep-2026-12-14\\src\\fit_worker.R",
+    "sha256": "ced3e6290391c1cd518c5e1c50f6c8d765735732d0fadc5a4b0b9e971c6da1c1",
+    "bytes": 12407
+  },
+  "study_roster_150": {
+    "path": "research\\bslim-paper-scale-sweep-2026-12-14\\config\\design_roster_concentrated150.csv",
+    "sha256": "3dee1c8f7d2188c088cf93c646ee5624d7c8f477175571249106c3e198490fed",
+    "bytes": 19088
+  },
+  "study_roster_350": {
+    "path": "research\\bslim-paper-scale-sweep-2026-12-14\\config\\design_roster_full350.csv",
+    "sha256": "34313447b60830d7522de02b945318a01e9874f102de2e3047bb41c47d212987",
+    "bytes": 44692
+  }
+}
